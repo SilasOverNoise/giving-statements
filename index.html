@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giving Statement Maker: year-end donation statements from Excel or Google Sheets</title>
+<meta name="description" content="Make every donor's itemized year-end giving statement at once from your Excel or Google Sheets gift list. One print-ready PDF plus a PDF per donor for email. Runs in your browser; nothing is uploaded.">
+<link rel="canonical" href="https://silasovernoise.github.io/giving-statements/">
+<meta property="og:title" content="Giving Statement Maker">
+<meta property="og:description" content="Make every donor's itemized year-end giving statement at once from your Excel or Google Sheets gift list. One print-ready PDF plus a PDF per donor for email. Runs in your browser; nothing is uploaded.">
+<meta property="og:image" content="https://silasovernoise.github.io/giving-statements/og.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 34 34%22%3E%3Crect x=%225%22 y=%223%22 width=%2222%22 height=%2228%22 rx=%223%22 fill=%22%23fff%22 stroke=%22%232f5d50%22 stroke-width=%222%22/%3E%3Ccircle cx=%2224%22 cy=%2225%22 r=%226%22 fill=%22%23c8913a%22/%3E%3C/svg%3E">
+<style>:root{--ink:#1f2a27;--muted:#5d6b66;--line:#d9e0dc;--bg:#f5f3ee;--card:#fff;--brand:#2f5d50;--brand2:#244a40;--gold:#c8913a;--warn:#9a5b00;--warnbg:#fff6e5;--bad:#a1261d;--badbg:#fdeceb;--good:#25683f;--goodbg:#eaf6ee}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.5 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.brand{display:flex;gap:12px;align-items:center}.brand b{display:block;font-size:20px}.brand span{color:var(--muted);font-size:14px}
+.private{font-size:14px;color:var(--brand);background:#eaf2ef;padding:6px 12px;border-radius:20px}
+.demo{background:#fff3d6;border-bottom:1px solid #ecd49a}.demo .wrap{padding:10px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:22px 0;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+h1{font-size:34px;line-height:1.15;margin:28px 0 8px}
+h2{margin:0 0 6px;font-size:22px;display:flex;align-items:center;gap:10px}
+.n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-size:16px}
+.hint{color:var(--muted);margin:0 0 14px}
+.small{font-size:14px;color:var(--muted)}
+.hidden{display:none!important}
+.drop{border:2px dashed #b9c7c1;border-radius:12px;padding:26px;text-align:center;background:#fbfcfb}
+.drop.over{border-color:var(--brand);background:#eef5f2}
+.drop p{margin:6px 0}
+.btn{display:inline-block;font:inherit;font-size:16px;padding:9px 16px;border-radius:9px;border:1px solid #b8c4bf;background:#fff;color:var(--ink);cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--brand)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}.btn.primary:hover{background:var(--brand2)}
+.btn.big{padding:14px 18px;text-align:left;font-weight:600;line-height:1.3}.btn.big span{font-weight:400;font-size:14px;opacity:.85}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:600}
+.small-btn{font-size:14px;padding:6px 12px}
+.link{background:none;border:0;color:var(--brand);text-decoration:underline;cursor:pointer;font:inherit;padding:0 4px}
+.paste{margin-top:14px}.paste summary{cursor:pointer;color:var(--brand)}
+textarea,input,select{font:inherit;font-size:16px;padding:7px 9px;border:1px solid #b8c4bf;border-radius:8px;background:#fff;color:var(--ink)}
+textarea{width:100%}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.msg{margin-top:12px;padding:10px 14px;border-radius:9px;background:var(--goodbg)}
+.msg.bad{background:var(--badbg);color:var(--bad)}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px 16px;margin:8px 0 6px}
+.map label{font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+.map label.req{color:var(--ink);font-weight:600}
+.map select{font-size:15px}
+.check{border-radius:10px;padding:12px 14px;margin:10px 0;border:1px solid var(--line)}
+.check h3{margin:0 0 4px;font-size:17px}
+.check.good{background:var(--goodbg);border-color:#bfe0c9}.check.warn{background:var(--warnbg);border-color:#efd8a8}.check.bad{background:var(--badbg);border-color:#f1c2bd}.check.info{background:#f3f6fa;border-color:#dbe3ee}
+.check ul{margin:6px 0 0;padding-left:20px;max-height:220px;overflow:auto}
+.check li{margin:3px 0}
+table.recon{border-collapse:collapse;margin-top:6px;font-size:15px}
+table.recon td{padding:3px 14px 3px 0}table.recon td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+table.recon tr.sum td{border-top:1px solid #9bb;font-weight:700}
+.split{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:26px;align-items:start}
+.settings label{display:flex;flex-direction:column;gap:3px;margin:0 0 11px;font-size:15px;color:var(--muted)}
+.settings label.inline{flex-direction:row;align-items:center;gap:8px;color:var(--ink);margin:4px 0}
+.settings label.btn{display:inline-block;color:var(--ink);margin:0}
+.settings fieldset{border:1px solid var(--line);border-radius:10px;margin:0 0 12px;padding:8px 12px 10px}
+.settings legend{font-size:15px;color:var(--muted);padding:0 4px}
+.previewCol{position:sticky;top:12px}
+.pv select{flex:1;min-width:0}
+canvas{width:100%;max-width:640px;aspect-ratio:612/792;background:#fff;border:1px solid #c9d1cd;border-radius:4px;box-shadow:0 6px 24px rgba(0,0,0,.10)}
+.dl{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0}
+.tips{color:var(--muted);font-size:15px;padding-left:20px}
+.foot{color:var(--muted);font-size:14px;padding-bottom:40px}
+.modal{position:fixed;inset:0;background:rgba(20,30,28,.45);display:grid;place-items:center;z-index:9;padding:20px}
+.modal>div{background:#fff;border-radius:14px;max-width:520px;padding:24px}
+@media (max-width:860px){.split{grid-template-columns:1fr}.previewCol{position:static}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="5" y="3" width="22" height="28" rx="3" fill="#fff" stroke="#2f5d50" stroke-width="2"/><path d="M10 11h12M10 16h12M10 21h7" stroke="#2f5d50" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="25" r="6" fill="#c8913a"/><path d="M21.5 25l1.8 1.8 3.2-3.4" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+      <div><b>Giving Statement Maker</b><span>Year-end donor statements from your gift spreadsheet</span></div></div>
+    <div class="private">🔒 Private: your file never leaves this computer</div>
+  </div>
+</header>
+<div class="demo"><div class="wrap"><span><b>Free preview.</b> Everything works with your own file; downloads carry a FREE PREVIEW mark.</span><a class="btn gold" href="https://treblclear.gumroad.com/l/giving-statements" target="_blank" rel="noopener">Get the full version · $24 once</a></div></div>
+<main class="wrap">
+
+<section class="hero">
+  <h1>Every donor's year-end giving statement, from the spreadsheet you already keep</h1>
+  <p class="lead">Open your gift list from Excel or Google Sheets. Get an itemized statement for every donor at once: one PDF to print and mail, plus a separate PDF for each donor you email. Your donors' details stay on your computer.</p>
+  <div class="why">
+    <div><b>No mail-merge fight</b><span>Word's mail merge makes one letter per <i>row</i>. This makes one statement per <i>donor</i>, listing every gift with a total.</span></div>
+    <div><b>Checks before you print</b><span>Every dollar is accounted for. You see rows with bad dates or amounts, names that look like the same person, and donors missing an address.</span></div>
+    <div><b>The wording donors need</b><span>The church or nonprofit statement from IRS Publication 1771, plus non-cash gifts and event tickets handled correctly.</span></div>
+  </div>
+  <p class="small">Try it below with your own file or a made-up sample year. The full version is <b>$24 once</b>, with no subscription and no account.</p>
+</section>
+<style>.hero{margin:6px 0 0}.lead{font-size:19px;max-width:860px}.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0 8px}.why div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}.why b{display:block;margin-bottom:4px}.why span{color:var(--muted);font-size:15px}.faq h3{font-size:17px;margin:18px 0 4px}.faq p{margin:0;color:#33413c}.price{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.price .amt{font-size:40px;font-weight:700;color:var(--brand)}</style>
+
+<section class="card" id="step1">
+  <h2><span class="n">1</span> Open your gift list</h2>
+  <p class="hint">One row per gift, with at least the donor's name and the amount. Excel (.xlsx), CSV, or rows copied from Google Sheets all work.</p>
+  <div class="drop" id="drop">
+    <p><b>Drop your spreadsheet here</b></p>
+    <p>or <label class="btn primary">Choose file<input type="file" id="file" accept=".xlsx,.csv,.tsv,.txt" hidden></label></p>
+    <p class="small">No spreadsheet handy? <button class="link" id="sample">Try it with a made-up church year</button></p>
+  </div>
+  <details class="paste"><summary>Paste rows instead</summary>
+    <p class="small">In Excel or Google Sheets, select your gift rows including the header row, copy, and paste here.</p>
+    <textarea id="pasteBox" rows="5" placeholder="Date	Donor Name	Amount&#10;1/4/2026	John Smith	50.00"></textarea>
+    <button class="btn" id="usePaste">Use pasted rows</button>
+  </details>
+  <div id="sheetPick" class="row hidden"><label>Sheet <select id="sheet"></select></label></div>
+  <div id="loadMsg" class="msg hidden"></div>
+</section>
+
+<section class="card hidden" id="step2">
+  <h2><span class="n">2</span> Check the numbers</h2>
+  <p class="hint">We matched your columns automatically. Change any that are wrong.</p>
+  <div class="map" id="map"></div>
+  <div class="row"><label>Tax year <select id="year"></select></label></div>
+  <div id="checks"></div>
+  <details class="paste" id="addrBox"><summary>Mailing addresses are in a separate sheet or file?</summary>
+    <p class="small">Choose a list with one row per donor (name or envelope #, address, city, state, ZIP). We match it by envelope # first, then by name.</p>
+    <label class="btn">Choose address list<input type="file" id="addrFile" accept=".xlsx,.csv,.tsv,.txt" hidden></label>
+    <span id="addrSheetPick" class="hidden"> Sheet <select id="addrSheet"></select></span>
+    <div id="addrMsg" class="small"></div>
+  </details>
+</section>
+
+<section class="card hidden" id="step3">
+  <h2><span class="n">3</span> Set up your statement</h2>
+  <div class="split">
+    <form class="settings" id="settings" onsubmit="return false">
+      <label>Church or organization name <input name="orgName"></label>
+      <label>Address and contact lines (up to 4) <textarea name="orgLines" rows="3"></textarea></label>
+      <div class="row">
+        <label class="btn small-btn">Add logo<input type="file" id="logo" accept="image/*" hidden></label>
+        <button class="link hidden" id="logoRemove" type="button">Remove logo</button>
+      </div>
+      <fieldset><legend>Type</legend>
+        <label class="inline"><input type="radio" name="orgType" value="church"> Church (adds "intangible religious benefits" wording)</label>
+        <label class="inline"><input type="radio" name="orgType" value="nonprofit"> Other nonprofit</label>
+      </fieldset>
+      <label>EIN (optional) <input name="ein" placeholder="12-3456789"></label>
+      <label>Statement title <input name="title"></label>
+      <label>Statement date <input name="statementDate" type="date"></label>
+      <label>Greeting <input name="greeting"></label>
+      <label>Message <textarea name="message" rows="4"></textarea></label>
+      <p class="small">You can use {name}, {year} and {total} in the title, greeting and message.</p>
+      <label>Closing statement <textarea name="closing" rows="3"></textarea></label>
+      <p class="small">Statements switch to "Except as noted above, no goods…" for donors who received goods or services, and add a note when non-cash gifts are listed.</p>
+      <fieldset><legend>Gift detail</legend>
+        <label class="inline"><input type="radio" name="detail" value="itemized"> Every gift (date, fund, method, amount)</label>
+        <label class="inline"><input type="radio" name="detail" value="monthly"> Monthly totals</label>
+        <label class="inline"><input type="radio" name="detail" value="fund"> Totals by fund</label>
+        <label class="inline"><input type="checkbox" name="showFundTotals"> Show fund subtotals in the summary box</label>
+      </fieldset>
+      <label>Signed by (optional) <input name="signer" placeholder="Pat Doe"></label>
+      <label>Their title <input name="signerTitle"></label>
+      <div class="row">
+        <label class="btn small-btn">Add signature image<input type="file" id="sig" accept="image/*" hidden></label>
+        <button class="link hidden" id="sigRemove" type="button">Remove signature</button>
+      </div>
+      <fieldset><legend>Who gets a statement</legend>
+        <label>Only donors whose total is at least $ <input name="minTotal" type="number" min="0" step="1" style="width:7em"></label>
+        <label class="inline"><input type="checkbox" name="includeZero"> Include donors whose gifts net to $0</label>
+      </fieldset>
+      <p class="small">Settings are saved in this browser for next year.</p>
+    </form>
+    <div class="previewCol">
+      <div class="row pv">
+        <button class="btn" id="prev" type="button" aria-label="Previous donor">‹</button>
+        <select id="who"></select>
+        <button class="btn" id="next" type="button" aria-label="Next donor">›</button>
+      </div>
+      <div class="row pv small"><span id="pageInfo"></span><button class="link" id="pgPrev" type="button">previous page</button><button class="link" id="pgNext" type="button">next page</button></div>
+      <canvas id="canvas" width="612" height="792"></canvas>
+    </div>
+  </div>
+</section>
+
+<section class="card hidden" id="step4">
+  <h2><span class="n">4</span> Download</h2>
+  <p id="dlSummary"></p>
+  <div class="dl">
+    <button class="btn primary big" id="dlAll">All statements in one PDF<br><span>for printing and mailing</span></button>
+    <button class="btn primary big" id="dlZip">One PDF per donor (ZIP)<br><span>named by donor, ready to email</span></button>
+    <button class="btn big" id="dlCsv">Donor totals (CSV)<br><span>to check against your books</span></button>
+  </div>
+  <div id="dlMsg" class="msg hidden"></div>
+  <ul class="tips">
+    <li>Print at <b>Actual size / 100%</b>. The donor's address is placed for a standard #10 single-window envelope. Print one test page and hold it behind an envelope before printing them all.</li>
+    <li>Each donor starts on a new page. Long lists continue onto a second page with "Page 1 of 2" printed at the bottom.</li>
+    <li>Statements are a record of what you received. They are not tax advice. The wording follows IRS Publication 1771. Ask your own adviser if you are unsure.</li>
+  </ul>
+</section>
+
+<section class="card price">
+  <div class="amt">$24</div>
+  <div style="flex:1;min-width:260px"><b>Full version: one payment, yours to keep</b><br>Clean statements with no preview mark. A single file that runs offline in any browser, plus an Excel gift-log template. Use it every year.</div>
+  <a class="btn gold big" href="https://treblclear.gumroad.com/l/giving-statements" target="_blank" rel="noopener">Get the full version</a>
+</section>
+<section class="card faq">
+  <h2>Questions</h2>
+  <h3>Is my donor list uploaded anywhere?</h3><p>No. The file is read by your own browser and nothing is sent anywhere. The full version is a single file you open from your computer, and it works with the internet switched off.</p>
+  <h3>What goes on each statement?</h3><p>Your organization's name and address, the donor's name and mailing address (placed for a #10 window envelope), every gift with date, fund, method and check number (or monthly or fund totals if you prefer), the year's total, and the closing statement: "No goods or services were provided in exchange for these contributions other than intangible religious benefits" for churches, or the nonprofit version. You can add your EIN, logo, a personal message and a signature.</p>
+  <h3>What does my spreadsheet need?</h3><p>One row per gift, with the donor's name and the amount. A date column, fund, method, check number, envelope number and address columns are used if you have them. Column names don't have to match: you pick them from a list. Excel (.xlsx), CSV and rows pasted from Google Sheets all work. Addresses can live in a separate sheet.</p>
+  <h3>What if a donor is spelled two ways?</h3><p>"Smith, John" and "John Smith" are combined automatically. Likely matches such as "Matt" and "Matthew" with the same last name, or a one-letter typo, are shown for you to combine with one click or keep apart.</p>
+  <h3>Non-cash gifts and dinner tickets?</h3><p>Non-cash gifts are listed with their description and no dollar value, as the IRS expects of the charity. If a donor received something for a gift, such as a dinner ticket, enter its value and the statement shows the contribution in excess of it.</p>
+  <h3>Will it run on my computer?</h3><p>It runs in a current web browser on Windows, Mac or a Chromebook, with nothing to install. It has been tested in Chrome and Edge. If you use another browser, try this free preview first.</p>
+  <h3>Is this tax advice?</h3><p>No. It produces a record of gifts your organization received, using the acknowledgment wording in IRS Publication 1771. Ask your own adviser about anything specific to your situation.</p>
+  <h3>What if it doesn't work with my file?</h3><p>Try your file in this free preview first; it is the same program. If the full version still doesn't work for you, reply to your receipt within 30 days for a refund.</p>
+</section>
+
+</main>
+<footer class="foot wrap">Giving Statement Maker 1.0 · made by Treblclear · <a href="https://treblclear.gumroad.com/l/giving-statements">Full version</a> · All sample names are fictional. Statements are records of gifts received, not tax advice.</footer>
+<script>/* Giving Statement Maker core: reading, grouping, layout, PDF and ZIP. No network, no dependencies. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.GSM = factory();
+})(this, function () {
+  'use strict';
+
+  /* ---------- small helpers ---------- */
+  const clean = (v) => String(v == null ? '' : v).replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+  const keyOf = (h) => clean(h).toLowerCase().replace(/[^a-z0-9]/g, '');
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const pad = (n) => (n < 10 ? '0' : '') + n;
+
+  function money(cents) {
+    const neg = cents < 0; let c = Math.abs(Math.round(cents));
+    const d = Math.floor(c / 100).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-$' : '$') + d + '.' + pad(c % 100);
+  }
+
+  /* ---------- delimited text (CSV, TSV from paste, semicolons) ---------- */
+  function parseDelimited(text) {
+    text = String(text || '').replace(/^\uFEFF/, '');
+    const firstLine = (text.split(/\r?\n/).find((l) => l.trim()) || '');
+    const counts = { ',': 0, '\t': 0, ';': 0 }; let q = false;
+    for (const ch of firstLine) { if (ch === '"') q = !q; else if (!q && ch in counts) counts[ch]++; }
+    const d = counts['\t'] > 0 && counts['\t'] >= counts[','] ? '\t' : counts[';'] > counts[','] ? ';' : ',';
+    const rows = []; let row = [], f = '', inq = false, i = 0;
+    while (i < text.length) {
+      const c = text[i];
+      if (inq) {
+        if (c === '"') { if (text[i + 1] === '"') { f += '"'; i += 2; continue; } inq = false; i++; continue; }
+        f += c; i++; continue;
+      }
+      if (c === '"' && f.trim() === '') { f = ''; inq = true; i++; continue; }
+      if (c === d) { row.push(f); f = ''; i++; continue; }
+      if (c === '\r') { i++; continue; }
+      if (c === '\n') { row.push(f); rows.push(row); row = []; f = ''; i++; continue; }
+      f += c; i++;
+    }
+    if (f !== '' || row.length) { row.push(f); rows.push(row); }
+    return rows.filter((r) => r.some((x) => clean(x) !== ''));
+  }
+
+  /* ---------- .xlsx reader (zip + deflate-raw, regex XML) ---------- */
+  function xmlDecode(s) {
+    return String(s).replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos);/gi, (m, e) => {
+      const l = e.toLowerCase();
+      if (l === 'amp') return '&'; if (l === 'lt') return '<'; if (l === 'gt') return '>'; if (l === 'quot') return '"'; if (l === 'apos') return "'";
+      return String.fromCodePoint(l[1] === 'x' ? parseInt(l.slice(2), 16) : parseInt(l.slice(1), 10));
+    });
+  }
+  const attr = (tag, name) => { const m = new RegExp('\\s' + name.replace(':', '\\:') + '="([^"]*)"').exec(tag); return m ? m[1] : null; };
+
+  async function inflateRaw(bytes) {
+    const s = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    return new Uint8Array(await new Response(s).arrayBuffer());
+  }
+
+  async function unzip(buf) {
+    const u = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+    const dv = new DataView(u.buffer, u.byteOffset, u.byteLength);
+    let e = u.length - 22;
+    while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+    if (e < 0) throw new Error('This file is not a valid .xlsx workbook.');
+    const n = dv.getUint16(e + 10, true); let p = dv.getUint32(e + 16, true); const files = {};
+    for (let k = 0; k < n; k++) {
+      if (dv.getUint32(p, true) !== 0x02014b50) throw new Error('This .xlsx file looks damaged.');
+      const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true);
+      const nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), off = dv.getUint32(p + 42, true);
+      files[new TextDecoder().decode(u.subarray(p + 46, p + 46 + nl))] = { method, csize, off };
+      p += 46 + nl + xl + cl;
+    }
+    return {
+      names: Object.keys(files),
+      async read(name) {
+        const f = files[name] || files[Object.keys(files).find((k) => k.toLowerCase() === name.toLowerCase())];
+        if (!f) return null;
+        const start = f.off + 30 + dv.getUint16(f.off + 26, true) + dv.getUint16(f.off + 28, true);
+        const data = u.subarray(start, start + f.csize);
+        if (f.method === 0) return new TextDecoder().decode(data);
+        if (f.method === 8) return new TextDecoder().decode(await inflateRaw(data));
+        throw new Error('This workbook uses a compression this tool cannot read. Save it as CSV and try again.');
+      },
+    };
+  }
+
+  const BUILTIN_DATE_FMTS = new Set([14, 15, 16, 17, 22, 27, 30, 36, 45, 46, 47, 50, 57]);
+  function serialToISO(n) {
+    const ms = Math.round((n - 25569) * 86400000); // 25569 = 1970-01-01 in Excel's 1900 system
+    const d = new Date(ms);
+    return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate());
+  }
+  function colIndex(ref) { let n = 0; for (const ch of ref.replace(/\d+/g, '')) n = n * 26 + ch.charCodeAt(0) - 64; return n - 1; }
+
+  async function readXlsx(buf) {
+    const z = await unzip(buf);
+    const wb = await z.read('xl/workbook.xml');
+    if (!wb) throw new Error('This file is not an Excel workbook. Save it as .xlsx or .csv.');
+    const rels = (await z.read('xl/_rels/workbook.xml.rels')) || '';
+    const relMap = {};
+    for (const m of rels.matchAll(/<Relationship\b[^>]*>/g)) relMap[attr(m[0], 'Id')] = attr(m[0], 'Target');
+    const d1904 = /date1904="(1|true)"/i.test(wb);
+    const sheets = [];
+    for (const m of wb.matchAll(/<sheet\b[^>]*>/g)) {
+      let t = relMap[attr(m[0], 'r:id')] || '';
+      t = t.startsWith('/') ? t.slice(1) : 'xl/' + t.replace(/^\.\//, '');
+      sheets.push({ name: xmlDecode(attr(m[0], 'name') || 'Sheet'), path: t });
+    }
+    const ssx = await z.read('xl/sharedStrings.xml'); const ss = [];
+    if (ssx) for (const m of ssx.matchAll(/<si\b[^>]*>([\s\S]*?)<\/si>/g)) {
+      let s = ''; const body = m[1].replace(/<rPh\b[\s\S]*?<\/rPh>/g, '');
+      for (const t of body.matchAll(/<t\b[^>]*>([\s\S]*?)<\/t>|<t\b[^>]*\/>/g)) s += t[1] || '';
+      ss.push(xmlDecode(s));
+    }
+    const stx = (await z.read('xl/styles.xml')) || ''; const custom = {}; const dateStyle = [];
+    for (const m of stx.matchAll(/<numFmt\b[^>]*>/g)) {
+      const code = xmlDecode(attr(m[0], 'formatCode') || '').replace(/\[[^\]]*\]|"[^"]*"|\\./g, '');
+      custom[+attr(m[0], 'numFmtId')] = /[dmy]/i.test(code) && !/^[hms:.\s]*$/i.test(code);
+    }
+    const xfs = /<cellXfs\b[^>]*>([\s\S]*?)<\/cellXfs>/.exec(stx);
+    if (xfs) for (const m of xfs[1].matchAll(/<xf\b[^>]*>/g)) { const id = +attr(m[0], 'numFmtId'); dateStyle.push(BUILTIN_DATE_FMTS.has(id) || !!custom[id]); }
+    async function rows(sheet) {
+      const x = await z.read(sheet.path); if (!x) return [];
+      const out = [];
+      for (const rm of x.matchAll(/<row\b[^>]*?(?:\/>|>([\s\S]*?)<\/row>)/g)) {
+        const row = [];
+        for (const cm of (rm[1] || '').matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
+          const a = ' ' + cm[1], ref = attr(a, 'r'), t = attr(a, 't'), s = attr(a, 's'), body = cm[2] || '';
+          const vm = /<v>([\s\S]*?)<\/v>/.exec(body); let v = vm ? xmlDecode(vm[1]) : '';
+          if (t === 's') v = ss[+v] || '';
+          else if (t === 'inlineStr') { v = ''; for (const tm of body.matchAll(/<t\b[^>]*>([\s\S]*?)<\/t>/g)) v += xmlDecode(tm[1]); }
+          else if (t === 'b') v = v === '1' ? 'TRUE' : 'FALSE';
+          else if ((t === null || t === 'n') && v !== '' && s !== null && dateStyle[+s]) v = serialToISO(+v + (d1904 ? 1462 : 0));
+          const ci = ref ? colIndex(ref) : row.length;
+          while (row.length < ci) row.push('');
+          row[ci] = v;
+        }
+        out.push(row);
+      }
+      return out.filter((r) => r.some((c) => clean(c) !== ''));
+    }
+    return { sheets, rows };
+  }
+
+  /* ---------- columns ---------- */
+  const FIELDS = [
+    { id: 'name', label: 'Donor name', syn: ['donorname', 'name', 'donor', 'fullname', 'giver', 'givername', 'membername', 'member', 'contributor', 'contributorname', 'household', 'householdname', 'family', 'familyname', 'payer', 'payername', 'from', 'receivedfrom', 'customername', 'customer', 'sender', 'payee'] },
+    { id: 'first', label: 'First name', syn: ['firstname', 'first', 'fname', 'givenname'] },
+    { id: 'last', label: 'Last name', syn: ['lastname', 'last', 'lname', 'surname'] },
+    { id: 'id', label: 'Envelope / donor #', syn: ['envelope', 'envelopeno', 'envelopenumber', 'envelopeid', 'env', 'envno', 'donorid', 'donornumber', 'donorno', 'memberid', 'memberno', 'membernumber', 'givingnumber', 'givingid', 'givingno', 'id'] },
+    { id: 'date', label: 'Date', syn: ['date', 'giftdate', 'donationdate', 'datereceived', 'received', 'depositdate', 'transactiondate', 'paymentdate', 'contributiondate', 'dategiven', 'created', 'createddate', 'createdat'] },
+    { id: 'amount', label: 'Amount', syn: ['amount', 'giftamount', 'donationamount', 'contributionamount', 'amountusd', 'gross', 'grossamount', 'total', 'value', 'contribution', 'donation', 'gift', 'sum', 'amt'] },
+    { id: 'fund', label: 'Fund', syn: ['fund', 'fundname', 'category', 'designation', 'purpose', 'campaign', 'givingcategory', 'offering', 'offeringtype'] },
+    { id: 'method', label: 'Method', syn: ['method', 'paymentmethod', 'paymenttype', 'type', 'tender', 'tendertype', 'source', 'giftmethod', 'giftype', 'gifttype'] },
+    { id: 'check', label: 'Check #', syn: ['check', 'checkno', 'checknumber', 'checknum', 'chk', 'chkno', 'cheque', 'chequeno', 'reference', 'ref', 'refno'] },
+    { id: 'desc', label: 'Non-cash description', syn: ['noncashdescription', 'description', 'itemdescription', 'giftdescription', 'inkinddescription', 'inkind', 'noncash', 'item', 'items', 'itemdonated'] },
+    { id: 'benefit', label: 'Goods/services value', syn: ['goodsservicesvalue', 'goodsorservicesvalue', 'goodsservices', 'goodsorservices', 'benefit', 'benefitvalue', 'fmv', 'quidproquo', 'valuereceived', 'goodsvalue'] },
+    { id: 'addr1', label: 'Address', syn: ['address', 'address1', 'addressline1', 'street', 'streetaddress', 'mailingaddress', 'addr', 'addr1'] },
+    { id: 'addr2', label: 'Address line 2', syn: ['address2', 'addressline2', 'addr2', 'apt', 'unit', 'suite'] },
+    { id: 'city', label: 'City', syn: ['city', 'town'] },
+    { id: 'state', label: 'State', syn: ['state', 'st', 'province', 'region'] },
+    { id: 'zip', label: 'ZIP', syn: ['zip', 'zipcode', 'postal', 'postalcode', 'postcode'] },
+    { id: 'email', label: 'Email', syn: ['email', 'emailaddress', 'mail'] },
+  ];
+
+  function detectColumns(header) {
+    const keys = header.map(keyOf); const map = {}; const used = new Set();
+    for (const pass of [0, 1]) {
+      for (const f of FIELDS) {
+        if (map[f.id] != null) continue;
+        for (const s of f.syn) {
+          const i = keys.findIndex((k, j) => !used.has(j) && k && (pass === 0 ? k === s : s.length >= 4 && k.startsWith(s)));
+          if (i >= 0) { map[f.id] = i; used.add(i); break; }
+        }
+      }
+    }
+    if (map.name == null && map.first == null && map.last == null && map.id != null) { /* id-only books still work */ }
+    return map;
+  }
+
+  /* ---------- values ---------- */
+  function parseAmount(v) {
+    if (typeof v === 'number') return Math.round(v * 100);
+    let s = clean(v); if (!s) return null;
+    let neg = false;
+    if (/^\(.*\)$/.test(s)) { neg = true; s = s.slice(1, -1); }
+    s = s.replace(/usd|\$|\s/gi, '');
+    if (s.startsWith('-')) { neg = !neg; s = s.slice(1); }
+    if (s.endsWith('-')) { neg = !neg; s = s.slice(0, -1); }
+    s = s.replace(/,(?=\d{3}(\D|$))/g, '');
+    if (!/^(\d+\.?\d*|\.\d+)$/.test(s)) return NaN;
+    const c = Math.round(parseFloat(s) * 100);
+    return neg ? -c : c;
+  }
+
+  const MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, sept: 9, oct: 10, nov: 11, dec: 12 };
+  function mkDate(y, m, d) {
+    if (y < 100) y += 2000;
+    if (!(m >= 1 && m <= 12 && d >= 1 && d <= 31 && y >= 1990 && y <= 2100)) return null;
+    const dt = new Date(Date.UTC(y, m - 1, d));
+    if (dt.getUTCMonth() !== m - 1) return null;
+    return { y, m, d, iso: y + '-' + pad(m) + '-' + pad(d) };
+  }
+  function parseDate(v) {
+    let s = clean(v); if (!s) return null; let m;
+    if (/^\d{5}(\.\d+)?$/.test(s)) { const n = +s; if (n > 30000 && n < 80000) s = serialToISO(n); }
+    if ((m = /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/.exec(s))) return mkDate(+m[1], +m[2], +m[3]);
+    if ((m = /^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})\b/.exec(s))) {
+      let a = +m[1], b = +m[2];
+      return a > 12 && b <= 12 ? mkDate(+m[3], b, a) : mkDate(+m[3], a, b);
+    }
+    if ((m = /^(?:[a-z]+,?\s+)?([a-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})/i.exec(s))) {
+      const w = m[1].toLowerCase(); const mo = MON[w.slice(0, 4)] || MON[w.slice(0, 3)];
+      if (mo) return mkDate(+m[3], mo, +m[2]);
+    }
+    if ((m = /^(\d{1,2})[\s-]+([a-z]{3,9})\.?[\s-,]+(\d{2,4})/i.exec(s)) && MON[m[2].slice(0, 3).toLowerCase()])
+      return mkDate(+m[3], MON[m[2].slice(0, 3).toLowerCase()], +m[1]);
+    return null;
+  }
+  const fmtDate = (d) => pad(d.m) + '/' + pad(d.d) + '/' + d.y;
+  const longDate = (d) => MONTHS[d.m - 1] + ' ' + d.d + ', ' + d.y;
+
+  /* ---------- names ---------- */
+  function isLastFirst(s) { const p = s.split(','); return p.length === 2 && p[0].trim() && p[1].trim() && !/\b(inc|llc|ltd|co|corp|foundation|jr|sr|ii|iii|iv)\b\.?/i.test(p[1]); }
+  function displayName(raw) {
+    const s = clean(raw);
+    return isLastFirst(s) ? (s.split(',')[1].trim() + ' ' + s.split(',')[0].trim()) : s;
+  }
+  function nameKey(raw) {
+    let s = displayName(raw).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    return s.replace(/&|\+/g, ' and ').replace(/[^a-z0-9 ]/g, ' ').replace(/\b(mr|mrs|ms|dr|rev)\b/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  function lev(a, b) {
+    if (Math.abs(a.length - b.length) > 2) return 9;
+    let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+      const cur = [i]; let best = i;
+      for (let j = 1; j <= b.length; j++) { cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); best = Math.min(best, cur[j]); }
+      if (best > 2) return 9; prev = cur;
+    }
+    return prev[b.length];
+  }
+
+  const NONCASH_RE = /in[\s-]?kind|non[\s-]?cash|goods|stock|shares|property|vehicle|donated item/i;
+
+  /* ---------- build the donor book ---------- */
+  function buildBook(rows, map, opts) {
+    opts = opts || {};
+    const aliases = opts.aliases || {};
+    const header = rows[0] || []; const data = rows.slice(1);
+    const get = (r, f) => (map[f] == null ? '' : clean(r[map[f]]));
+    const years = {}; const parsed = []; const problems = [];
+    let inputCents = 0;
+    data.forEach((r, i) => {
+      const rowNo = i + 2;
+      let name = get(r, 'name');
+      if (!name && (get(r, 'first') || get(r, 'last'))) name = (get(r, 'first') + ' ' + get(r, 'last')).trim();
+      const id = get(r, 'id');
+      const amtRaw = get(r, 'amount'); const amount = parseAmount(amtRaw);
+      const desc = get(r, 'desc'); const method = get(r, 'method');
+      const benefit = parseAmount(get(r, 'benefit'));
+      const dateRaw = get(r, 'date'); const date = parseDate(dateRaw);
+      if (Number.isFinite(amount)) inputCents += amount;
+      if (!name && !id) { if (amtRaw || desc) problems.push({ row: rowNo, why: 'no donor name', amount }); return; }
+      if (map.date != null && !date) { problems.push({ row: rowNo, why: dateRaw ? 'date "' + dateRaw + '" not understood' : 'no date', amount: Number.isFinite(amount) ? amount : null, name }); return; }
+      const noncash = !!desc && (amount == null || NONCASH_RE.test(method));
+      if (!noncash && (amount == null || Number.isNaN(amount))) {
+        if (amtRaw) problems.push({ row: rowNo, why: 'amount "' + amtRaw + '" not understood', name }); else if (desc) problems.push({ row: rowNo, why: 'no amount', name });
+        else problems.push({ row: rowNo, why: 'no amount', name });
+        return;
+      }
+      if (date) years[date.y] = (years[date.y] || 0) + 1;
+      parsed.push({ row: rowNo, name, id, date, amount: noncash ? 0 : amount, recordedValue: noncash && Number.isFinite(amount) ? amount : 0, noncash, desc, method, check: get(r, 'check'), fund: get(r, 'fund'), benefit: Number.isFinite(benefit) && benefit > 0 ? benefit : 0,
+        addr: { a1: get(r, 'addr1'), a2: get(r, 'addr2'), city: get(r, 'city'), state: get(r, 'state'), zip: get(r, 'zip'), email: get(r, 'email') } });
+    });
+    const yearList = Object.keys(years).map(Number).sort((a, b) => years[b] - years[a] || b - a);
+    const year = opts.year || yearList[0] || new Date().getFullYear();
+    // id <-> name links so rows missing the envelope number still join the right person
+    const nameToId = {};
+    for (const g of parsed) if (g.id && g.name) { const k = nameKey(g.name); (nameToId[k] = nameToId[k] || new Set()).add(g.id); }
+    const donors = new Map(); let otherYear = { count: 0, cents: 0 };
+    for (const g of parsed) {
+      if (g.date && g.date.y !== year) { otherYear.count++; otherYear.cents += g.amount; continue; }
+      let key;
+      if (g.id) key = 'id:' + g.id.toLowerCase();
+      else { const k = nameKey(g.name); const ids = nameToId[k]; key = ids && ids.size === 1 ? 'id:' + [...ids][0].toLowerCase() : 'n:' + k; }
+      while (aliases[key] && aliases[key] !== key) key = aliases[key];
+      let d = donors.get(key);
+      if (!d) { d = { key, id: g.id, names: {}, gifts: [], addr: {}, total: 0, benefit: 0, spellings: new Set() }; donors.set(key, d); }
+      if (g.name) { d.names[g.name] = (d.names[g.name] || 0) + 1; d.spellings.add(g.name); }
+      if (g.id && !d.id) d.id = g.id;
+      for (const k of Object.keys(g.addr)) if (g.addr[k]) d.addr[k] = g.addr[k]; // later rows win
+      d.gifts.push(g); d.total += g.amount; d.benefit += g.benefit;
+    }
+    // separate address list joins by id or name
+    if (opts.addressBook) for (const d of donors.values()) {
+      const a = opts.addressBook.byId[String(d.id || '').toLowerCase()] || opts.addressBook.byName[nameKey(topName(d))];
+      if (a) { for (const k of Object.keys(a)) if (a[k] && k !== 'name') d.addr[k] = a[k]; if (a.name) d.mailName = a.name; }
+    }
+    const list = [...donors.values()].map((d) => {
+      d.name = d.mailName || displayName(topName(d));
+      d.gifts.sort((a, b) => (a.date ? a.date.iso : '').localeCompare(b.date ? b.date.iso : '') || a.row - b.row);
+      d.hasAddress = !!(d.addr.a1 && (d.addr.city || d.addr.zip));
+      return d;
+    }).sort((a, b) => sortName(a.name).localeCompare(sortName(b.name)));
+    const included = list.reduce((s, d) => s + d.total, 0);
+    const skippedCents = problems.reduce((s, p) => s + (Number.isFinite(p.amount) ? p.amount : 0), 0);
+    return { header, year, years: yearList, donors: list, problems, otherYear, inputCents, includedCents: included, skippedCents,
+      giftCount: list.reduce((s, d) => s + d.gifts.length, 0), duplicates: findDuplicates(list),
+      merged: list.filter((d) => d.spellings.size > 1).map((d) => ({ name: d.name, spellings: [...d.spellings] })) };
+  }
+  function topName(d) { return Object.entries(d.names).sort((a, b) => b[1] - a[1])[0]?.[0] || d.id || 'Donor'; }
+  function sortName(n) { const p = n.trim().split(/\s+/); return (p.length > 1 ? p[p.length - 1] + ' ' + p.slice(0, -1).join(' ') : n).toLowerCase(); }
+
+  function findDuplicates(list) {
+    const out = []; const seen = new Set();
+    const info = list.map((d) => { const k = nameKey(d.name); const t = k.split(' '); return { d, k, first: t[0] || '', last: t[t.length - 1] || '', addr: clean(d.addr.a1).toLowerCase().replace(/[^a-z0-9]/g, '') }; });
+    for (let i = 0; i < info.length; i++) for (let j = i + 1; j < info.length; j++) {
+      const a = info[i], b = info[j]; let why = null;
+      if (a.k && b.k && a.k.length >= 5 && lev(a.k, b.k) <= 2) why = 'similar spelling';
+      else if (a.last && a.last === b.last && a.first[0] === b.first[0] && a.k.split(' ').length === 2 && b.k.split(' ').length === 2) why = 'same last name and first initial';
+      else if (a.addr && a.addr.length > 6 && a.addr === b.addr) why = 'same street address';
+      if (why) { const id = a.d.key + '|' + b.d.key; if (!seen.has(id)) { seen.add(id); out.push({ a: a.d, b: b.d, why }); } }
+    }
+    return out;
+  }
+
+  function buildAddressBook(rows, map) {
+    const byId = {}, byName = {};
+    const get = (r, f) => (map[f] == null ? '' : clean(r[map[f]]));
+    for (const r of rows.slice(1)) {
+      let name = get(r, 'name'); if (!name && (get(r, 'first') || get(r, 'last'))) name = (get(r, 'first') + ' ' + get(r, 'last')).trim();
+      const a = { name: name ? displayName(name) : '', a1: get(r, 'addr1'), a2: get(r, 'addr2'), city: get(r, 'city'), state: get(r, 'state'), zip: get(r, 'zip'), email: get(r, 'email') };
+      if (get(r, 'id')) byId[get(r, 'id').toLowerCase()] = a;
+      if (name) byName[nameKey(name)] = a;
+    }
+    return { byId, byName, count: rows.length - 1 };
+  }
+
+  /* ---------- text measuring (Helvetica metrics; browser may override with canvas) ---------- */
+  const HV = '278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584'.split(',').map(Number);
+  const HB = '278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584'.split(',').map(Number);
+  let measureHook = null;
+  function setMeasure(fn) { measureHook = fn; }
+  function textWidth(s, size, bold) {
+    if (measureHook) return measureHook(s, size, bold);
+    const t = bold ? HB : HV; let w = 0;
+    for (const ch of s) { const c = ch.charCodeAt(0); w += c >= 32 && c <= 126 ? t[c - 32] : 556; }
+    return (w * size) / 1000;
+  }
+  function wrap(text, size, bold, maxW) {
+    const out = [];
+    for (const para of String(text).split('\n')) {
+      const words = para.split(/\s+/).filter(Boolean); let line = '';
+      if (!words.length) { out.push(''); continue; }
+      for (const w of words) {
+        const t = line ? line + ' ' + w : w;
+        if (textWidth(t, size, bold) <= maxW || !line) line = t; else { out.push(line); line = w; }
+      }
+      out.push(line);
+    }
+    return out;
+  }
+  function fit(s, size, bold, maxW) {
+    s = String(s); if (textWidth(s, size, bold) <= maxW) return s;
+    while (s.length > 1 && textWidth(s + '…', size, bold) > maxW) s = s.slice(0, -1);
+    return s.trimEnd() + '…';
+  }
+
+  /* ---------- statement layout: one list of drawing operations per page ---------- */
+  const PW = 612, PH = 792, M = 54, BOTTOM = PH - 66;
+  const DEFAULTS = {
+    orgName: 'Your Church Name', orgLines: '123 Main Street\nYourtown, ST 12345\n(555) 555-0100 · office@yourchurch.org', ein: '',
+    orgType: 'church', title: '{year} Giving Statement', statementDate: '',
+    greeting: 'Dear {name},',
+    message: 'Thank you for your generosity in {year}. This statement lists the contributions we received from you between January 1 and December 31, {year}. Please keep it with your tax records.',
+    closing: '', signer: '', signerTitle: 'Treasurer', detail: 'itemized', showFundTotals: true, minTotal: 0, includeZero: false,
+  };
+  const CLOSING = {
+    church: 'No goods or services were provided in exchange for these contributions other than intangible religious benefits.',
+    nonprofit: 'No goods or services were provided in exchange for these contributions.',
+  };
+  function fill(t, vars) { return String(t || '').replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m)); }
+
+  function layoutStatement(d, cfg, book, extra) {
+    cfg = Object.assign({}, DEFAULTS, cfg); extra = extra || {};
+    const year = book.year; const vars = { name: d.name, year, total: money(d.total) };
+    const pages = []; let ops = []; let y = 0;
+    const T = (x, yy, s, size, o) => ops.push(Object.assign({ t: 'text', x, y: yy, s: String(s), size }, o || {}));
+    const L = (x1, y1, x2, y2, w, gray) => ops.push({ t: 'line', x1, y1, x2, y2, w: w || 0.6, gray: gray == null ? 0.6 : gray });
+    const R = (x, yy, w, h, gray) => ops.push({ t: 'rect', x, y: yy, w, h, gray });
+    const right = PW - M;
+    const newPage = () => { ops = []; pages.push(ops); };
+    newPage();
+
+    // org block (top left) and title (top right)
+    const orgLines = String(cfg.orgLines || '').split('\n').map(clean).filter(Boolean).slice(0, 4);
+    const textH = 14 + orgLines.length * 11.5;
+    let top = M, tx = M;
+    if (extra.logo) {
+      // keep the whole organization block above about 1.9in so it never shows through the envelope window
+      const ar = extra.logo.w / extra.logo.h;
+      if (ar <= 1.6) { const h = 40, w = h * ar; ops.push({ t: 'img', id: 'logo', x: M, y: M, w, h }); tx = M + w + 10; }
+      else {
+        let h = Math.min(40, 136 - M - textH - 4), w = h * ar; if (w > 170) { w = 170; h = w / ar; }
+        if (h >= 14) { ops.push({ t: 'img', id: 'logo', x: M, y: M, w, h }); top = M + h + 4; }
+      }
+    }
+    const orgW = Math.min(300, PW - M - 240 - tx);
+    T(tx, top + 11, fit(cfg.orgName || '', 12, true, orgW), 12, { bold: true });
+    orgLines.forEach((l, i) => T(tx, top + 11 + 13 + i * 11.5, fit(l, 9, false, orgW), 9, { gray: 0.3 }));
+    T(right, M + 14, fit(fill(cfg.title, vars), 16, true, 230), 16, { bold: true, align: 'right' });
+    let ry = M + 30;
+    const sd = cfg.statementDate ? parseDate(cfg.statementDate) : null;
+    const today = new Date();
+    T(right, ry, 'Statement date: ' + longDate(sd || { y: today.getFullYear(), m: today.getMonth() + 1, d: today.getDate() }), 9, { align: 'right', gray: 0.3 }); ry += 12;
+    T(right, ry, 'Period: January 1 – December 31, ' + year, 9, { align: 'right', gray: 0.3 }); ry += 12;
+    if (d.id) { T(right, ry, 'Donor / envelope #: ' + d.id, 9, { align: 'right', gray: 0.3 }); ry += 12; }
+
+    // recipient block placed for a standard #10 window envelope (about 2.25in down, 1in in)
+    const a = d.addr || {};
+    const cityLine = [a.city, [a.state, a.zip].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+    const addr = [d.name, a.a1, a.a2, cityLine].filter(Boolean);
+    addr.slice(0, 5).forEach((l, i) => T(72, 172 + i * 12.5, fit(l, 10, false, 260), 10));
+
+    y = Math.max(250, 172 + addr.length * 12.5 + 30);
+    T(M, y, fill(cfg.greeting, vars), 10); y += 18;
+    for (const l of wrap(fill(cfg.message, vars), 10, false, right - M)) { T(M, y, l, 10); y += 13.5; }
+    y += 8;
+
+    // summary box
+    const funds = {};
+    for (const g of d.gifts) if (!g.noncash) { const f = g.fund || 'General'; funds[f] = (funds[f] || 0) + g.amount; }
+    const fundNames = Object.keys(funds);
+    const showFunds = cfg.showFundTotals && fundNames.length > 1;
+    const boxRows = 1 + (d.benefit ? 2 : 0) + (showFunds ? fundNames.length : 0);
+    const boxH = 14 + boxRows * 14 + (showFunds ? 4 : 0);
+    R(M, y, right - M, boxH, 0.94);
+    let by = y + 17;
+    T(M + 10, by, 'Total cash contributions for ' + year, 11, { bold: true }); T(right - 10, by, money(d.total), 11, { bold: true, align: 'right' }); by += 14;
+    if (d.benefit) {
+      T(M + 10, by, 'Less goods or services you received (good-faith estimate)', 9.5); T(right - 10, by, '-' + money(d.benefit), 9.5, { align: 'right' }); by += 14;
+      T(M + 10, by, 'Contributions in excess of goods or services received', 9.5, { bold: true }); T(right - 10, by, money(d.total - d.benefit), 9.5, { bold: true, align: 'right' }); by += 14;
+    }
+    if (showFunds) { by += 2; for (const f of fundNames) { T(M + 22, by, fit(f, 9, false, 300), 9, { gray: 0.25 }); T(right - 10, by, money(funds[f]), 9, { align: 'right', gray: 0.25 }); by += 14; } }
+    y += boxH + 18;
+
+    // detail table
+    const cols = cfg.detail === 'monthly' ? [['Month', M], ['Gifts', M + 260], ['Amount', right]]
+      : cfg.detail === 'fund' ? [['Fund', M], ['Gifts', M + 260], ['Amount', right]]
+      : [['Date', M], ['Fund / description', M + 72], ['Method', M + 300], ['Amount', right]];
+    const head = () => {
+      cols.forEach(([h, x], i) => T(x, y, h, 8.5, { bold: true, gray: 0.35, align: i === cols.length - 1 ? 'right' : 'left' }));
+      y += 5; L(M, y, right, y, 0.8, 0.5); y += 13;
+    };
+    const cont = () => {
+      newPage(); y = M + 12;
+      T(M, y, fit(d.name + ' · ' + fill(cfg.title, vars) + ' (continued)', 10, true, right - M), 10, { bold: true }); y += 22;
+      head();
+    };
+    let rows = [];
+    if (cfg.detail === 'monthly') {
+      const by_m = {}; for (const g of d.gifts) if (!g.noncash && g.date) { const k = g.date.m; by_m[k] = by_m[k] || [0, 0]; by_m[k][0]++; by_m[k][1] += g.amount; }
+      rows = Object.keys(by_m).map(Number).sort((p, q) => p - q).map((k) => ({ cells: [MONTHS[k - 1], String(by_m[k][0]), money(by_m[k][1])] }));
+      const nc = d.gifts.filter((g) => g.noncash);
+      nc.forEach((g) => rows.push({ cells: [(g.date ? fmtDate(g.date) : '') + ' non-cash', '', 'No value stated'], sub: 'Non-cash gift: ' + g.desc }));
+    } else if (cfg.detail === 'fund') {
+      const byf = {}; for (const g of d.gifts) if (!g.noncash) { const f = g.fund || 'General'; byf[f] = byf[f] || [0, 0]; byf[f][0]++; byf[f][1] += g.amount; }
+      rows = Object.keys(byf).map((f) => ({ cells: [f, String(byf[f][0]), money(byf[f][1])] }));
+      d.gifts.filter((g) => g.noncash).forEach((g) => rows.push({ cells: [(g.date ? fmtDate(g.date) : '') + ' non-cash', '', 'No value stated'], sub: 'Non-cash gift: ' + g.desc }));
+    } else {
+      rows = d.gifts.map((g) => {
+        const method = [g.method && !NONCASH_RE.test(g.method) ? g.method : '', g.check ? '#' + g.check.replace(/^#/, '') : ''].filter(Boolean).join(' ');
+        if (g.noncash) return { cells: [g.date ? fmtDate(g.date) : '', 'Non-cash gift: ' + g.desc, g.method || '', 'No value stated'], noncash: true };
+        return { cells: [g.date ? fmtDate(g.date) : '', g.fund || 'General', method, money(g.amount)], sub: g.benefit ? 'Goods or services received for this gift, good-faith estimate: ' + money(g.benefit) : null };
+      });
+    }
+    head();
+    for (const r of rows) {
+      const need = 14 + (r.sub ? 12 : 0);
+      if (y + need > BOTTOM) cont();
+      r.cells.forEach((c, i) => {
+        const isLast = i === cols.length - 1; const next = isLast ? 0 : (cols[i + 1][0] === 'Amount' ? cols[i + 1][1] - 70 : cols[i + 1][1]);
+        T(cols[i][1], y, isLast ? c : fit(c, 9.5, false, next - cols[i][1] - 8), 9.5, { align: isLast ? 'right' : 'left', gray: r.noncash && isLast ? 0.35 : 0 });
+      });
+      if (r.sub) { y += 12; T(M + 72, y, fit(r.sub, 8.5, false, right - M - 72), 8.5, { gray: 0.3 }); }
+      y += 5; L(M, y, right, y, 0.4, 0.82); y += 9;
+    }
+    if (y + 20 > BOTTOM) cont();
+    y += 3; T(cols[cols.length > 3 ? 2 : 1][1], y, 'Total', 9.5, { bold: true }); T(right, y, money(d.total), 9.5, { bold: true, align: 'right' }); y += 26;
+
+    // closing statement and signature
+    let closing = clean(cfg.closing) ? String(cfg.closing).trim() : CLOSING[cfg.orgType] || CLOSING.church;
+    if (d.benefit && /^no goods/i.test(closing)) closing = 'Except as noted above, n' + closing.slice(1);
+    const extraLines = [closing];
+    if (d.gifts.some((g) => g.noncash)) extraLines.push('Non-cash gifts are listed by description only. The donor is responsible for determining their value.');
+    if (cfg.ein) extraLines.push(clean(cfg.orgName) + ' EIN: ' + clean(cfg.ein));
+    const closeLines = []; for (const p of extraLines) closeLines.push(...wrap(p, 9, false, right - M), '');
+    const sigH = (extra.signature ? 40 : 0) + (cfg.signer ? 26 : 0) + 16;
+    if (y + closeLines.length * 12 + sigH > BOTTOM) { newPage(); y = M + 12; T(M, y, fit(d.name + ' · ' + fill(cfg.title, vars) + ' (continued)', 10, true, right - M), 10, { bold: true }); y += 26; }
+    for (const l of closeLines) { if (l) T(M, y, l, 9, { gray: 0.15 }); y += l ? 12 : 4; }
+    y += 8;
+    if (cfg.signer || extra.signature) {
+      T(M, y, 'With gratitude,', 10); y += 8;
+      if (extra.signature) { const h = 34, w = Math.min(160, (extra.signature.w / extra.signature.h) * h); ops.push({ t: 'img', id: 'sig', x: M, y, w, h }); y += h + 2; } else y += 16;
+      if (cfg.signer) { T(M, y + 4, cfg.signer, 10, { bold: true }); if (cfg.signerTitle) T(M, y + 17, cfg.signerTitle + ', ' + clean(cfg.orgName), 9, { gray: 0.3 }); }
+    }
+
+    // footers, page numbers, preview watermark
+    pages.forEach((p, i) => {
+      p.push({ t: 'text', x: M, y: PH - 34, s: fit('Please keep this statement for your tax records.  ' + clean(cfg.orgName), 8, false, 420), size: 8, gray: 0.45 });
+      if (pages.length > 1) p.push({ t: 'text', x: right, y: PH - 34, s: 'Page ' + (i + 1) + ' of ' + pages.length, size: 8, gray: 0.45, align: 'right' });
+      if (extra.watermark) {
+        p.unshift({ t: 'text', x: 120, y: 560, s: 'FREE PREVIEW', size: 78, bold: true, gray: 0.9, rot: 35 });
+        p.push({ t: 'text', x: PW / 2, y: PH - 18, s: 'Made with the free preview of Giving Statement Maker. The full version removes this mark.', size: 7.5, gray: 0.5, align: 'center' });
+      }
+    });
+    return pages;
+  }
+
+  function selectDonors(book, cfg) {
+    const min = Math.round((+cfg.minTotal || 0) * 100);
+    return book.donors.filter((d) => (d.total > 0 || d.gifts.some((g) => g.noncash) || cfg.includeZero) && d.total >= min);
+  }
+
+  /* ---------- PDF writer (Helvetica, WinAnsi, JPEG images) ---------- */
+  const WIN = { 0x20ac: 0x80, 0x201a: 0x82, 0x192: 0x83, 0x201e: 0x84, 0x2026: 0x85, 0x2020: 0x86, 0x2021: 0x87, 0x2c6: 0x88, 0x2030: 0x89, 0x160: 0x8a, 0x2039: 0x8b, 0x152: 0x8c, 0x17d: 0x8e, 0x2018: 0x91, 0x2019: 0x92, 0x201c: 0x93, 0x201d: 0x94, 0x2022: 0x95, 0x2013: 0x96, 0x2014: 0x97, 0x2dc: 0x98, 0x2122: 0x99, 0x161: 0x9a, 0x203a: 0x9b, 0x153: 0x9c, 0x17e: 0x9e, 0x178: 0x9f };
+  function winBytes(s) {
+    const out = [];
+    for (const ch of String(s)) {
+      const c = ch.codePointAt(0);
+      if ((c >= 32 && c < 127) || (c >= 0xa0 && c <= 0xff)) out.push(c);
+      else if (WIN[c]) out.push(WIN[c]);
+      else { const b = ch.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); const bc = b.charCodeAt(0); out.push(b.length === 1 && bc < 127 && bc >= 32 ? bc : 63); }
+    }
+    return out;
+  }
+  function pdfString(s) {
+    let r = '(';
+    for (const b of winBytes(s)) r += b === 40 || b === 41 || b === 92 ? '\\' + String.fromCharCode(b) : b > 126 ? '\\' + b.toString(8).padStart(3, '0') : String.fromCharCode(b);
+    return r + ')';
+  }
+  const n2 = (v) => (Math.round(v * 100) / 100).toString();
+
+  function pageStream(ops, images) {
+    let s = '';
+    for (const o of ops) {
+      if (o.t === 'text') {
+        const g = o.gray || 0; const w = textWidth(o.s, o.size, o.bold);
+        let x = o.x; if (o.align === 'right') x -= w; else if (o.align === 'center') x -= w / 2;
+        const f = o.bold ? '/F2' : '/F1';
+        if (o.rot) { const r = (o.rot * Math.PI) / 180, c = Math.cos(r), sn = Math.sin(r); s += `BT ${n2(g)} g ${f} ${n2(o.size)} Tf ${n2(c)} ${n2(sn)} ${n2(-sn)} ${n2(c)} ${n2(x)} ${n2(PH - o.y)} Tm ${pdfString(o.s)} Tj ET\n`; }
+        else s += `BT ${n2(g)} g ${f} ${n2(o.size)} Tf 1 0 0 1 ${n2(x)} ${n2(PH - o.y)} Tm ${pdfString(o.s)} Tj ET\n`;
+      } else if (o.t === 'line') s += `${n2(o.gray)} G ${n2(o.w)} w ${n2(o.x1)} ${n2(PH - o.y1)} m ${n2(o.x2)} ${n2(PH - o.y2)} l S\n`;
+      else if (o.t === 'rect') s += `${n2(o.gray)} g ${n2(o.x)} ${n2(PH - o.y - o.h)} ${n2(o.w)} ${n2(o.h)} re f\n`;
+      else if (o.t === 'img' && images && images[o.id]) s += `q ${n2(o.w)} 0 0 ${n2(o.h)} ${n2(o.x)} ${n2(PH - o.y - o.h)} cm /Im_${o.id} Do Q\n`;
+    }
+    return s;
+  }
+
+  function makePdf(pages, images, meta) {
+    images = images || {}; meta = meta || {};
+    const enc = (s) => { const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i) & 255; return u; };
+    const chunks = []; let len = 0; const offsets = [];
+    const push = (u) => { chunks.push(u); len += u.length; };
+    const obj = (n, body) => { offsets[n] = len; push(enc(n + ' 0 obj\n')); (Array.isArray(body) ? body : [body]).forEach((b) => push(typeof b === 'string' ? enc(b) : b)); push(enc('\nendobj\n')); };
+    push(enc('%PDF-1.4\n%\xe2\xe3\xcf\xd3\n'));
+    const imgIds = Object.keys(images).filter((k) => images[k] && images[k].jpeg);
+    // object numbers: 1 catalog, 2 pages, 3 F1, 4 F2, 5 info, then images, then page+content pairs
+    let next = 6; const imgObj = {};
+    for (const k of imgIds) imgObj[k] = next++;
+    const pageObjs = pages.map(() => { const p = next; next += 2; return p; });
+    obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+    obj(2, `<< /Type /Pages /Count ${pages.length} /Kids [${pageObjs.map((p) => p + ' 0 R').join(' ')}] >>`);
+    obj(3, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+    obj(4, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+    obj(5, `<< /Title ${pdfString(meta.title || 'Giving statement')} /Producer (Giving Statement Maker) >>`);
+    for (const k of imgIds) { const im = images[k]; obj(imgObj[k], [`<< /Type /XObject /Subtype /Image /Width ${im.pw} /Height ${im.ph} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${im.jpeg.length} >>\nstream\n`, im.jpeg, '\nendstream']); }
+    const xobj = imgIds.length ? ` /XObject << ${imgIds.map((k) => `/Im_${k} ${imgObj[k]} 0 R`).join(' ')} >>` : '';
+    pages.forEach((ops, i) => {
+      const p = pageObjs[i]; const content = enc(pageStream(ops, images));
+      obj(p, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >>${xobj} >> /Contents ${p + 1} 0 R >>`);
+      obj(p + 1, [`<< /Length ${content.length} >>\nstream\n`, content, '\nendstream']);
+    });
+    const xref = len; let x = `xref\n0 ${next}\n0000000000 65535 f \n`;
+    for (let i = 1; i < next; i++) x += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+    push(enc(x + `trailer\n<< /Size ${next} /Root 1 0 R /Info 5 0 R >>\nstartxref\n${xref}\n%%EOF\n`));
+    const out = new Uint8Array(len); let o = 0; for (const c of chunks) { out.set(c, o); o += c.length; }
+    return out;
+  }
+
+  /* ---------- ZIP writer (stored) ---------- */
+  const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  function crc32(u) { let c = 0xffffffff; for (let i = 0; i < u.length; i++) c = CRC[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+  function makeZip(files) {
+    const parts = []; const central = []; let off = 0; const now = new Date();
+    const time = (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1);
+    const date = ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
+    for (const f of files) {
+      const name = new TextEncoder().encode(f.name); const data = typeof f.data === 'string' ? new TextEncoder().encode(f.data) : f.data; const crc = crc32(data);
+      const h = new DataView(new ArrayBuffer(30));
+      h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true); h.setUint16(10, time, true); h.setUint16(12, date, true);
+      h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true); h.setUint16(26, name.length, true); h.setUint16(28, 0, true);
+      parts.push(new Uint8Array(h.buffer), name, data);
+      const c = new DataView(new ArrayBuffer(46));
+      c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(10, 0, true); c.setUint16(12, time, true); c.setUint16(14, date, true);
+      c.setUint32(16, crc, true); c.setUint32(20, data.length, true); c.setUint32(24, data.length, true); c.setUint16(28, name.length, true); c.setUint32(42, off, true);
+      central.push(new Uint8Array(c.buffer), name);
+      off += 30 + name.length + data.length;
+    }
+    const cdSize = central.reduce((s, u) => s + u.length, 0);
+    const e = new DataView(new ArrayBuffer(22));
+    e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cdSize, true); e.setUint32(16, off, true);
+    const all = [...parts, ...central, new Uint8Array(e.buffer)]; const out = new Uint8Array(all.reduce((s, u) => s + u.length, 0)); let o = 0;
+    for (const u of all) { out.set(u, o); o += u.length; }
+    return out;
+  }
+
+  function fileName(d, year, used) {
+    const parts = d.name.trim().split(/\s+/);
+    let base = (parts.length > 1 ? parts[parts.length - 1] + ', ' + parts.slice(0, -1).join(' ') : d.name) + ' - ' + year + ' giving statement';
+    base = base.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\\/:*?"<>|]+/g, ' ').replace(/[^\x20-\x7e]/g, '').replace(/\s+/g, ' ').trim().slice(0, 90);
+    let n = base, i = 2; while (used.has(n.toLowerCase())) n = base + ' (' + i++ + ')';
+    used.add(n.toLowerCase()); return n + '.pdf';
+  }
+
+  function csvCell(v) { v = String(v == null ? '' : v); return /[",\n]/.test(v) || /^[=+\-@]/.test(v) ? '"' + (/^[=+\-@]/.test(v) ? "'" : '') + v.replace(/"/g, '""') + '"' : v; }
+  function summaryCsv(book, donors, files) {
+    const lines = [['Donor', 'Envelope / donor #', 'Gifts', 'Total', 'Goods/services value', 'Address', 'City', 'State', 'ZIP', 'Email', 'Statement file'].map(csvCell).join(',')];
+    donors.forEach((d, i) => lines.push([d.name, d.id || '', d.gifts.length, (d.total / 100).toFixed(2), (d.benefit / 100).toFixed(2), [d.addr.a1, d.addr.a2].filter(Boolean).join(' '), d.addr.city || '', d.addr.state || '', d.addr.zip || '', d.addr.email || '', files ? files[i] : ''].map(csvCell).join(',')));
+    return '\uFEFF' + lines.join('\r\n') + '\r\n';
+  }
+
+  return { clean, keyOf, money, parseDelimited, readXlsx, unzip, FIELDS, detectColumns, parseAmount, parseDate, fmtDate, longDate, displayName, nameKey,
+    buildBook, buildAddressBook, findDuplicates, setMeasure, textWidth, wrap, fit, layoutStatement, selectDonors, DEFAULTS, CLOSING, makePdf, makeZip, crc32,
+    fileName, summaryCsv, winBytes, PW, PH, MONTHS, serialToISO };
+});
+</script>
+<script>window.GSM_CONFIG = {"demo": true, "price": 24, "buyUrl": "https://treblclear.gumroad.com/l/giving-statements", "version": "1.0", "sampleCsv": "Date,Donor Name,Envelope #,Amount,Fund,Method,Check #,Non-cash description,Goods/services value,Address,City,State,ZIP,Email\n2025-12-28,Patricia Dawson,,200.00,General,Check,7467,,,915 Hillside Dr,Yourtown,ST,12345,patricia.dawson@example.com\n2026-01-04,Amanda Jordan,131,400.00,General,Online,,,,418 Park Pl,Yourtown,ST,12345,amanda.jordan@example.com\n2026-01-04,Andrew Fleming,128,20.00,General,Cash,,,,878 Elm St,Yourtown,ST,12345,\n2026-01-04,Anthony & Michelle Underwood,120,75.00,General,Check,9803,,,773 Meadow Ct,Yourtown,ST,12345,\n2026-01-04,Ashley Vasquez,,160.00,General,Online,,,,663 Oak St,Yourtown,ST,12345,ashley.vasquez@example.com\n2026-01-04,Betty Reyes,117,60.00,General,Cash,,,,267 Elm St,Yourtown,ST,12345,betty.reyes@example.com\n2026-01-04,Carol & Kenneth Brooks,125,20.00,General,Check,2564,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-01-04,Daniel Quinn,116,400.00,General,Online,,,,225 Willow Way,Yourtown,ST,12345,\n2026-01-04,Donna Young,123,50.00,General,Cash,,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-01-04,James Russell,,600.00,General,Online,,,,906 Church St,Yourtown,ST,12345,\n2026-01-04,Joshua & Mary Holland,,20.00,General,Check,2048,,,442 Oak St,Yourtown,ST,12345,\n2026-01-04,Karen Lopez,111,300.00,General,Online,,,,92 Oak St,Yourtown,ST,12345,karen.lopez@example.com\n2026-01-04,Linda & Thomas Foster,105,150.00,General,Check,4078,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-01-04,Lisa & Mark Parker,,40.00,General,Cash,,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-01-04,Mary Baker,101,200.00,General,Online,,,,524 Meadow Ct,Yourtown,ST,12345,mary.baker@example.com\n2026-01-04,Matthew Sullivan,,40.00,General,Cash,,,,961 Elm St,Yourtown,ST,12345,\n2026-01-04,Melissa Mitchell,,50.00,General,Cash,,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-01-04,Nancy Nguyen,113,20.00,General,Check,9159,,,470 Maple Ave,Yourtown,ST,12345,nancy.nguyen@example.com\n2026-01-04,Patricia Dawson,,20.00,General,Check,4039,,,915 Hillside Dr,Yourtown,ST,12345,patricia.dawson@example.com\n2026-01-04,Paul Coleman,126,200.00,General,Online,,,,154 Park Pl,Yourtown,ST,12345,\n2026-01-04,Richard Iverson,108,100.00,General,Check,6692,,,779 Park Pl,Yourtown,ST,12345,\n2026-01-04,Thomas Morgan,,100.00,General,Cash,,,,304 Oak St,Yourtown,ST,12345,\n2026-01-04,William Garcia,,160.00,General,Online,,,,440 Park Pl,Yourtown,ST,12345,\n2026-01-11,Andrew Fleming,128,20.00,General,Check,7678,,,878 Elm St,Yourtown,ST,12345,\n2026-01-11,Carol & Kenneth Brooks,125,20.00,General,Cash,,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-01-11,Donna Young,123,50.00,General,Check,8360,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-01-11,James & Barbara Anderson,,40.00,General,Check,9404,,,131 Elm St,Yourtown,ST,12345,\n2026-01-11,Joseph & Betty Keller,110,75.00,General,Check,8526,,,12 Park Pl,Yourtown,ST,12345,\n2026-01-11,Joshua & Mary Holland,,20.00,General,Check,8020,,,442 Oak St,Yourtown,ST,12345,\n2026-01-11,Kenneth Lambert,132,60.00,General,Cash,,,,577 Church St,Yourtown,ST,12345,\n2026-01-11,Linda & Thomas Foster,105,150.00,General,Check,3519,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-01-11,Lisa & Mark Parker,,40.00,General,Check,9612,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-01-11,Matthew Sullivan,,40.00,General,Check,1799,,,961 Elm St,Yourtown,ST,12345,\n2026-01-11,Melissa Mitchell,,50.00,General,Check,8967,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-01-11,Nancy Nguyen,113,20.00,General,Cash,,,,470 Maple Ave,Yourtown,ST,12345,nancy.nguyen@example.com\n2026-01-11,Patricia Dawson,,20.00,General,Check,9300,,,915 Hillside Dr,Yourtown,ST,12345,patricia.dawson@example.com\n2026-01-11,Richard Iverson,108,100.00,General,Check,5183,,,779 Park Pl,Yourtown,ST,12345,\n2026-01-11,Robert Carter,102,40.00,General,Cash,,,,672 Oak St,Yourtown,ST,12345,\n2026-01-18,Andrew Fleming,128,20.00,General,Check,3884,,,878 Elm St,Yourtown,ST,12345,\n2026-01-18,Anthony & Michelle Underwood,120,75.00,General,Cash,,,,773 Meadow Ct,Yourtown,ST,12345,\n2026-01-18,Carol & Kenneth Brooks,125,20.00,General,Check,3864,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-01-18,Deborah & William Patel,135,40.00,General,Check,9794,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-01-18,Donna Young,123,50.00,General,Check,9173,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-01-18,James & Barbara Anderson,,40.00,General,Check,4678,,,131 Elm St,Yourtown,ST,12345,\n2026-01-18,Joshua & Mary Holland,,20.00,General,Cash,,,,442 Oak St,Yourtown,ST,12345,\n2026-01-18,Linda & Thomas Foster,105,150.00,General,Check,6807,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-01-18,Lisa & Mark Parker,,40.00,General,Cash,,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-01-18,Mark Walsh,122,40.00,General,Cash,,,,750 Elm St,Yourtown,ST,12345,\n2026-01-18,Matthew Sullivan,,40.00,General,Cash,,,,961 Elm St,Yourtown,ST,12345,\n2026-01-18,Melissa Mitchell,,50.00,General,Cash,,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-01-18,Nancy Nguyen,113,20.00,General,Cash,,,,470 Maple Ave,Yourtown,ST,12345,nancy.nguyen@example.com\n2026-01-18,Patricia Dawson,,20.00,General,Cash,,,,915 Hillside Dr,Yourtown,ST,12345,patricia.dawson@example.com\n2026-01-18,Richard Iverson,108,100.00,General,Check,5097,,,779 Park Pl,Yourtown,ST,12345,\n2026-01-18,Thomas Morgan,,40.00,General,Cash,,,,304 Oak St,Yourtown,ST,12345,\n2026-01-25,Andrew Fleming,128,20.00,General,Check,3738,,,878 Elm St,Yourtown,ST,12345,\n2026-01-25,Carol & Kenneth Brooks,125,20.00,General,Cash,,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-01-25,Deborah & William Patel,135,40.00,General,Check,8723,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-01-25,Donna Young,123,50.00,General,Check,3777,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-01-25,James & Barbara Anderson,,40.00,General,Check,9572,,,131 Elm St,Yourtown,ST,12345,\n2026-01-25,Joseph & Betty Keller,110,75.00,General,Check,8216,,,12 Park Pl,Yourtown,ST,12345,\n2026-01-25,Joshua & Mary Holland,,20.00,General,Cash,,,,442 Oak St,Yourtown,ST,12345,\n2026-01-25,Kenneth Lambert,132,60.00,General,Cash,,,,577 Church St,Yourtown,ST,12345,\n2026-01-25,Linda & Thomas Foster,105,150.00,General,Cash,,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-01-25,Matthew Sullivan,,40.00,General,Check,8226,,,961 Elm St,Yourtown,ST,12345,\n2026-01-25,Melissa Mitchell,,50.00,General,Check,7596,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-01-25,Richard Iverson,108,100.00,General,Check,3182,,,779 Park Pl,Yourtown,ST,12345,\n2026-01-25,Thomas Morgan,,40.00,General,Cash,,,,304 Oak St,Yourtown,ST,12345,\n2026-02-01,Amanda Jordan,131,400.00,General,Online,,,,418 Park Pl,Yourtown,ST,12345,amanda.jordan@example.com\n2026-02-01,Anthony & Michelle Underwood,120,75.00,General,Check,8630,,,773 Meadow Ct,Yourtown,ST,12345,\n2026-02-01,Ashley Vasquez,,160.00,General,Online,,,,663 Oak St,Yourtown,ST,12345,ashley.vasquez@example.com\n2026-02-01,Daniel Quinn,116,400.00,General,Online,,,,225 Willow Way,Yourtown,ST,12345,\n2026-02-01,Deborah & William Patel,135,40.00,General,Check,6954,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-02-01,Donna Young,123,50.00,General,Cash,,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-02-01,James Russell,,600.00,General,Online,,,,906 Church St,Yourtown,ST,12345,\n2026-02-01,Karen Lopez,111,300.00,General,Online,,,,92 Oak St,Yourtown,ST,12345,karen.lopez@example.com\n2026-02-01,Linda & Thomas Foster,105,150.00,General,Check,3827,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-02-01,Lisa & Mark Parker,,40.00,General,Check,7191,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-02-01,Mary Baker,101,200.00,General,Online,,,,524 Meadow Ct,Yourtown,ST,12345,mary.baker@example.com\n2026-02-01,Matthew Sullivan,,40.00,General,Check,1013,,,961 Elm St,Yourtown,ST,12345,\n2026-02-01,Melissa Mitchell,,50.00,General,Check,9027,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-02-01,Nancy Nguyen,113,20.00,General,Cash,,,,470 Maple Ave,Yourtown,ST,12345,nancy.nguyen@example.com\n2026-02-01,Patricia Dawson,,20.00,General,Check,3644,,,915 Hillside Dr,Yourtown,ST,12345,patricia.dawson@example.com\n2026-02-01,Paul Coleman,126,200.00,General,Online,,,,154 Park Pl,Yourtown,ST,12345,\n2026-02-01,Richard Iverson,108,100.00,General,Check,5159,,,779 Park Pl,Yourtown,ST,12345,\n2026-02-01,William Garcia,,160.00,General,Online,,,,440 Park Pl,Yourtown,ST,12345,\n2026-02-03,Mark Walsh,122,100.00,Building Fund,Online,,,,750 Elm St,Yourtown,ST,12345,\n2026-02-08,Betty Reyes,117,60.00,General,Cash,,,,267 Elm St,Yourtown,ST,12345,betty.reyes@example.com\n2026-02-08,Carol & Kenneth Brooks,125,20.00,General,Check,1685,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-02-08,Deborah & William Patel,135,40.00,General,Check,1389,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-02-08,Donna Young,123,50.00,General,Check,4221,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-02-08,James & Barbara Anderson,,40.00,General,Cash,,,,131 Elm St,Yourtown,ST,12345,\n2026-02-08,Joseph & Betty Keller,110,75.00,General,Check,2503,,,12 Park Pl,Yourtown,ST,12345,\n2026-02-08,Linda & Thomas Foster,105,150.00,General,Check,9957,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-02-08,Lisa & Mark Parker,,40.00,General,Cash,,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-02-08,Mark Walsh,122,100.00,General,Cash,,,,750 Elm St,Yourtown,ST,12345,\n2026-02-08,Matthew Sullivan,,40.00,General,Check,3109,,,961 Elm St,Yourtown,ST,12345,\n2026-02-08,Melissa Mitchell,,50.00,General,Cash,,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-02-08,Nancy Nguyen,113,20.00,General,Cash,,,,470 Maple Ave,Yourtown,ST,12345,nancy.nguyen@example.com\n2026-02-08,Patricia Dawson,,20.00,General,Check,1227,,,915 Hillside Dr,Yourtown,ST,12345,patricia.dawson@example.com\n2026-02-14,Betty Reyes,117,250.00,Missions,Online,,,,267 Elm St,Yourtown,ST,12345,betty.reyes@example.com\n2026-02-15,Andrew Fleming,128,20.00,General,Check,7952,,,878 Elm St,Yourtown,ST,12345,\n2026-02-15,Anthony & Michelle Underwood,120,75.00,General,Cash,,,,773 Meadow Ct,Yourtown,ST,12345,\n2026-02-15,Carol & Kenneth Brooks,125,20.00,General,Check,4494,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-02-15,Deborah & William Patel,135,40.00,General,Cash,,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-02-15,Donna Young,123,50.00,General,Check,8973,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-02-15,James & Barbara Anderson,,40.00,General,Check,8898,,,131 Elm St,Yourtown,ST,12345,\n2026-02-15,Joshua & Mary Holland,,20.00,General,Check,6433,,,442 Oak St,Yourtown,ST,12345,\n2026-02-15,Linda & Thomas Foster,105,150.00,General,Check,2650,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-02-15,Mary Stewart,137,20.00,General,Cash,,,,417 Meadow Ct,Yourtown,ST,12345,mary.stewart@example.com\n2026-02-15,Matthew Sullivan,,40.00,General,Check,8569,,,961 Elm St,Yourtown,ST,12345,\n2026-02-15,Michelle Daniels,,100.00,General,Cash,,,,326 Maple Ave,Yourtown,ST,12345,michelle.daniels@example.com\n2026-02-15,Nancy Nguyen,113,20.00,General,Check,7180,,,470 Maple Ave,Yourtown,ST,12345,nancy.nguyen@example.com\n2026-02-15,Patricia Dawson,,20.00,General,Check,7791,,,915 Hillside Dr,Yourtown,ST,12345,patricia.dawson@example.com\n2026-02-15,Richard Iverson,108,100.00,General,Check,5483,,,779 Park Pl,Yourtown,ST,12345,\n2026-02-15,Robert Carter,102,100.00,General,Cash,,,,672 Oak St,Yourtown,ST,12345,\n2026-02-15,Thomas Morgan,,40.00,General,Cash,,,,304 Oak St,Yourtown,ST,12345,\n2026-02-22,Anthony & Michelle Underwood,120,75.00,General,Check,8750,,,773 Meadow Ct,Yourtown,ST,12345,\n2026-02-22,Carol & Kenneth Brooks,125,20.00,General,Cash,,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-02-22,Deborah & William Patel,135,40.00,General,Check,7478,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-02-22,Donna Young,123,50.00,General,Check,9391,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-02-22,Joseph & Betty Keller,110,75.00,General,Check,2898,,,12 Park Pl,Yourtown,ST,12345,\n2026-02-22,Lisa & Mark Parker,,40.00,General,Check,4527,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-02-22,Matthew Sullivan,,40.00,General,Check,4367,,,961 Elm St,Yourtown,ST,12345,\n2026-02-22,Melissa Mitchell,,50.00,General,Check,9032,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-02-22,Michelle Daniels,,40.00,General,Cash,,,,326 Maple Ave,Yourtown,ST,12345,michelle.daniels@example.com\n2026-02-22,Richard Iverson,108,100.00,General,Cash,,,,779 Park Pl,Yourtown,ST,12345,\n2026-02-22,Robert Carter,102,40.00,General,Cash,,,,672 Oak St,Yourtown,ST,12345,\n2026-03-01,Amanda Jordan,131,400.00,General,Online,,,,418 Park Pl,Yourtown,ST,12345,amanda.jordan@example.com\n2026-03-01,Andrew Fleming,128,20.00,General,Cash,,,,878 Elm St,Yourtown,ST,12345,\n2026-03-01,Anthony & Michelle Underwood,120,75.00,General,Cash,,,,773 Meadow Ct,Yourtown,ST,12345,\n2026-03-01,Ashley Vasquez,,160.00,General,Online,,,,663 Oak St,Yourtown,ST,12345,ashley.vasquez@example.com\n2026-03-01,Barbara Hughes,107,100.00,General,Cash,,,,570 Church St,Yourtown,ST,12345,barbara.hughes@example.com\n2026-03-01,Carol & Kenneth Brooks,125,20.00,General,Cash,,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-03-01,Daniel Quinn,116,400.00,General,Online,,,,225 Willow Way,Yourtown,ST,12345,\n2026-03-01,Deborah & William Patel,135,40.00,General,Check,2280,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-03-01,Donna Young,123,50.00,General,Check,2965,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-03-01,\"Garcia, William\",,40.00,General,Check,7369,,,440 Park Pl,Yourtown,ST,12345,\n2026-03-01,James Russell,,600.00,General,Online,,,,906 Church St,Yourtown,ST,12345,\n2026-03-01,Joseph & Betty Keller,110,75.00,General,Check,3589,,,12 Park Pl,Yourtown,ST,12345,\n2026-03-01,Joshua & Mary Holland,,20.00,General,Cash,,,,442 Oak St,Yourtown,ST,12345,\n2026-03-01,Karen Lopez,111,300.00,General,Online,,,,92 Oak St,Yourtown,ST,12345,karen.lopez@example.com\n2026-03-01,Linda & Thomas Foster,105,150.00,General,Check,6025,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-03-01,Lisa & Mark Parker,,40.00,General,Cash,,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-03-01,Mary Baker,101,200.00,General,Online,,,,524 Meadow Ct,Yourtown,ST,12345,mary.baker@example.com\n2026-03-01,Matthew Sullivan,,40.00,General,Cash,,,,961 Elm St,Yourtown,ST,12345,\n2026-03-01,Melissa Mitchell,,50.00,General,Check,1188,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-03-01,Patricia Dawson,,20.00,General,Check,1376,,,915 Hillside Dr,Yourtown,ST,12345,patricia.dawson@example.com\n2026-03-01,Paul Coleman,126,200.00,General,Online,,,,154 Park Pl,Yourtown,ST,12345,\n2026-03-01,Richard Iverson,108,100.00,General,Check,1887,,,779 Park Pl,Yourtown,ST,12345,\n2026-03-01,Robert Carter,102,20.00,General,Cash,,,,672 Oak St,Yourtown,ST,12345,\n2026-03-01,Thomas Morgan,,20.00,General,Cash,,,,304 Oak St,Yourtown,ST,12345,\n2026-03-01,William Garcia,,160.00,General,Online,,,,440 Park Pl,Yourtown,ST,12345,\n2026-03-08,Andrew Fleming,128,20.00,General,Check,4052,,,878 Elm St,Yourtown,ST,12345,\n2026-03-08,Donna Young,123,50.00,General,Cash,,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-03-08,James & Barbara Anderson,,40.00,General,Cash,,,,131 Elm St,Yourtown,ST,12345,\n2026-03-08,Joseph & Betty Keller,110,75.00,General,Check,8103,,,12 Park Pl,Yourtown,ST,12345,\n2026-03-08,Joshua & Mary Holland,,20.00,General,Check,2153,,,442 Oak St,Yourtown,ST,12345,\n2026-03-08,Linda & Thomas Foster,105,150.00,General,Check,7235,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-03-08,Lisa & Mark Parker,,40.00,General,Check,8134,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-03-08,Matthew Sullivan,,40.00,General,Check,4167,,,961 Elm St,Yourtown,ST,12345,\n2026-03-08,Melissa Mitchell,,50.00,General,Check,5776,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-03-08,Michelle Daniels,,60.00,General,Cash,,,,326 Maple Ave,Yourtown,ST,12345,michelle.daniels@example.com\n2026-03-08,Nancy Nguyen,113,20.00,General,Cash,,,,470 Maple Ave,Yourtown,ST,12345,nancy.nguyen@example.com\n2026-03-08,Patricia Dawson,,20.00,General,Check,6739,,,915 Hillside Dr,Yourtown,ST,12345,patricia.dawson@example.com\n2026-03-08,Richard Iverson,108,100.00,General,Check,9338,,,779 Park Pl,Yourtown,ST,12345,\n2026-03-11,Linda & Thomas Foster,105,250.00,Building Fund,Online,,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-03-14,Richard Iverson,108,500.00,Missions,Online,,,,779 Park Pl,Yourtown,ST,12345,\n2026-03-15,Carol & Kenneth Brooks,125,20.00,General,Check,3072,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-03-15,Deborah & William Patel,135,40.00,General,Cash,,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-03-15,James & Barbara Anderson,,40.00,General,Check,9939,,,131 Elm St,Yourtown,ST,12345,\n2026-03-15,Joseph & Betty Keller,110,75.00,General,Check,1499,,,12 Park Pl,Yourtown,ST,12345,\n2026-03-15,Joshua & Mary Holland,,20.00,General,Cash,,,,442 Oak St,Yourtown,ST,12345,\n2026-03-15,Linda & Thomas Foster,105,150.00,General,Cash,,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-03-15,Lisa & Mark Parker,,40.00,General,Check,1509,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-03-15,Mark Walsh,122,20.00,General,Cash,,,,750 Elm St,Yourtown,ST,12345,\n2026-03-15,Matthew Sullivan,,40.00,General,Check,6888,,,961 Elm St,Yourtown,ST,12345,\n2026-03-15,Melissa Mitchell,,50.00,General,Check,7732,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-03-15,Nancy Nguyen,113,20.00,General,Cash,,,,470 Maple Ave,Yourtown,ST,12345,nancy.nguyen@example.com\n2026-03-15,Patricia Dawson,,20.00,General,Check,1622,,,915 Hillside Dr,Yourtown,ST,12345,patricia.dawson@example.com\n2026-03-15,Richard Iverson,108,100.00,General,Check,8906,,,779 Park Pl,Yourtown,ST,12345,\n2026-03-21,Paul Coleman,126,100.00,Youth Camp,Online,,,,154 Park Pl,Yourtown,ST,12345,\n2026-03-22,Andrew Fleming,128,20.00,General,Check,7215,,,878 Elm St,Yourtown,ST,12345,\n2026-03-22,Carol & Kenneth Brooks,125,20.00,General,Check,6218,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-03-22,Deborah & William Patel,135,40.00,General,Check,6559,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-03-22,Donna Young,123,50.00,General,Check,5784,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-03-22,James & Barbara Anderson,,40.00,General,Check,6040,,,131 Elm St,Yourtown,ST,12345,\n2026-03-22,Joseph & Betty Keller,110,75.00,General,Check,5402,,,12 Park Pl,Yourtown,ST,12345,\n2026-03-22,Joshua & Mary Holland,,20.00,General,Check,5681,,,442 Oak St,Yourtown,ST,12345,\n2026-03-22,Kenneth Lambert,132,20.00,General,Cash,,,,577 Church St,Yourtown,ST,12345,\n2026-03-22,Linda & Thomas Foster,105,150.00,General,Cash,,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-03-22,Lisa & Mark Parker,,40.00,General,Check,2915,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-03-22,Mark Walsh,122,20.00,General,Cash,,,,750 Elm St,Yourtown,ST,12345,\n2026-03-22,Matthew Sullivan,,40.00,General,Check,1164,,,961 Elm St,Yourtown,ST,12345,\n2026-03-22,Melissa Mitchell,,50.00,General,Cash,,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-03-22,Nancy Nguyen,113,20.00,General,Cash,,,,470 Maple Ave,Yourtown,ST,12345,nancy.nguyen@example.com\n2026-03-22,Richard Iverson,108,100.00,General,Cash,,,,779 Park Pl,Yourtown,ST,12345,\n2026-03-22,Thomas Morgan,,100.00,General,Cash,,,,304 Oak St,Yourtown,ST,12345,\n2026-03-29,Andrew Fleming,128,20.00,General,Check,5530,,,878 Elm St,Yourtown,ST,12345,\n2026-03-29,Anthony & Michelle Underwood,120,75.00,General,Check,7925,,,773 Meadow Ct,Yourtown,ST,12345,\n2026-03-29,Betty Reyes,117,60.00,General,Cash,,,,267 Elm St,Yourtown,ST,12345,betty.reyes@example.com\n2026-03-29,Deborah & William Patel,135,40.00,General,Check,1971,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-03-29,James & Barbara Anderson,,40.00,General,Cash,,,,131 Elm St,Yourtown,ST,12345,\n2026-03-29,Joseph & Betty Keller,110,75.00,General,Check,7525,,,12 Park Pl,Yourtown,ST,12345,\n2026-03-29,Linda & Thomas Foster,105,150.00,General,Cash,,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-03-29,Lisa & Mark Parker,,40.00,General,Check,8493,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-03-29,Matthew Sullivan,,40.00,General,Cash,,,,961 Elm St,Yourtown,ST,12345,\n2026-03-29,Melissa Mitchell,,50.00,General,Check,9228,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-03-29,Nancy Nguyen,113,20.00,General,Check,6612,,,470 Maple Ave,Yourtown,ST,12345,nancy.nguyen@example.com\n2026-03-29,Patricia Dawson,,20.00,General,Check,8580,,,915 Hillside Dr,Yourtown,ST,12345,patricia.dawson@example.com\n2026-04-05,Amanda Jordan,131,400.00,General,Online,,,,418 Park Pl,Yourtown,ST,12345,amanda.jordan@example.com\n2026-04-05,Anthony & Michelle Underwood,120,75.00,General,Check,5559,,,773 Meadow Ct,Yourtown,ST,12345,\n2026-04-05,Ashley Vasquez,,160.00,General,Online,,,,663 Oak St,Yourtown,ST,12345,ashley.vasquez@example.com\n2026-04-05,Carol & Kenneth Brooks,125,20.00,General,Check,6929,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-04-05,Charles Owens,114,150.00,Easter Offering,Check,5678,,,844 Church St,Yourtown,ST,12345,\n2026-04-05,Daniel Quinn,116,400.00,General,Online,,,,225 Willow Way,Yourtown,ST,12345,\n2026-04-05,David Ellis,104,100.00,Easter Offering,Check,8496,,,926 Park Pl,Yourtown,ST,12345,\n2026-04-05,Deborah & William Patel,135,40.00,General,Check,1794,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-04-05,Emily Grant,129,80.00,Easter Offering,Check,9543,,,382 Church St,Yourtown,ST,12345,emily.grant@example.com\n2026-04-05,James & Barbara Anderson,,40.00,General,Check,7585,,,131 Elm St,Yourtown,ST,12345,\n2026-04-05,James Russell,,600.00,General,Online,,,,906 Church St,Yourtown,ST,12345,\n2026-04-05,Joseph & Betty Keller,110,75.00,General,Cash,,,,12 Park Pl,Yourtown,ST,12345,\n2026-04-05,Joshua & Mary Holland,,20.00,General,Check,7005,,,442 Oak St,Yourtown,ST,12345,\n2026-04-05,Karen Lopez,111,300.00,General,Online,,,,92 Oak St,Yourtown,ST,12345,karen.lopez@example.com\n2026-04-05,Kevin Norris,134,40.00,Easter Offering,Check,5750,,,445 Meadow Ct,Yourtown,ST,12345,\n2026-04-05,Linda & Thomas Foster,105,150.00,General,Check,7376,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-04-05,Lisa & Mark Parker,,40.00,General,Cash,,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-04-05,Mark Walsh,122,60.00,General,Cash,,,,750 Elm St,Yourtown,ST,12345,\n2026-04-05,Mary Baker,101,200.00,General,Online,,,,524 Meadow Ct,Yourtown,ST,12345,mary.baker@example.com\n2026-04-05,Matthew Sullivan,,40.00,General,Cash,,,,961 Elm St,Yourtown,ST,12345,\n2026-04-05,Melissa Mitchell,,50.00,General,Check,7418,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-04-05,Patricia Dawson,,20.00,General,Cash,,,,915 Hillside Dr,Yourtown,ST,12345,patricia.dawson@example.com\n2026-04-05,Paul Coleman,126,200.00,General,Online,,,,154 Park Pl,Yourtown,ST,12345,\n2026-04-05,Richard Iverson,108,100.00,General,Check,6209,,,779 Park Pl,Yourtown,ST,12345,\n2026-04-05,Sandra Turner,119,50.00,Easter Offering,Check,9874,,,834 Willow Way,Yourtown,ST,12345,sandra.turner@example.com\n2026-04-05,Steven Zimmerman,,300.00,Easter Offering,Check,3297,,,560 Lakeview Rd,Yourtown,ST,12345,\n2026-04-05,Susan Jensen,,300.00,Easter Offering,Check,3796,,,461 Hillside Dr,Yourtown,ST,12345,susan.jensen@example.com\n2026-04-05,William Garcia,,160.00,General,Online,,,,440 Park Pl,Yourtown,ST,12345,\n2026-04-12,Andrew Fleming,128,20.00,General,Check,8193,,,878 Elm St,Yourtown,ST,12345,\n2026-04-12,Carol & Kenneth Brooks,125,20.00,General,Cash,,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-04-12,Donna Young,123,50.00,General,Check,6583,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-04-12,James & Barbara Anderson,,40.00,General,Check,5407,,,131 Elm St,Yourtown,ST,12345,\n2026-04-12,Joseph & Betty Keller,110,75.00,General,Check,6802,,,12 Park Pl,Yourtown,ST,12345,\n2026-04-12,Joshua & Mary Holland,,20.00,General,Check,8996,,,442 Oak St,Yourtown,ST,12345,\n2026-04-12,Linda & Thomas Foster,105,150.00,General,Check,6085,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-04-12,Lisa & Mark Parker,,40.00,General,Cash,,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-04-12,Matthew Sullivan,,40.00,General,Check,5196,,,961 Elm St,Yourtown,ST,12345,\n2026-04-12,Michelle Daniels,,100.00,General,Cash,,,,326 Maple Ave,Yourtown,ST,12345,michelle.daniels@example.com\n2026-04-12,Nancy Nguyen,113,20.00,General,Check,2590,,,470 Maple Ave,Yourtown,ST,12345,nancy.nguyen@example.com\n2026-04-12,Richard Iverson,108,100.00,General,Check,3968,,,779 Park Pl,Yourtown,ST,12345,\n2026-04-12,Robert Carter,102,40.00,General,Cash,,,,672 Oak St,Yourtown,ST,12345,\n2026-04-15,Karen Lopez,111,500.00,Missions,Online,,,,92 Oak St,Yourtown,ST,12345,karen.lopez@example.com\n2026-04-19,Andrew Fleming,128,20.00,General,Check,5446,,,878 Elm St,Yourtown,ST,12345,\n2026-04-19,Anthony & Michelle Underwood,120,75.00,General,Cash,,,,773 Meadow Ct,Yourtown,ST,12345,\n2026-04-19,Carol & Kenneth Brooks,125,20.00,General,Check,8141,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-04-19,Deborah & William Patel,135,40.00,General,Cash,,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-04-19,Donna Young,123,50.00,General,Cash,,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-04-19,James & Barbara Anderson,,40.00,General,Check,8507,,,131 Elm St,Yourtown,ST,12345,\n2026-04-19,Joseph & Betty Keller,110,75.00,General,Check,2760,,,12 Park Pl,Yourtown,ST,12345,\n2026-04-19,Joshua & Mary Holland,,20.00,General,Cash,,,,442 Oak St,Yourtown,ST,12345,\n2026-04-19,Kenneth Lambert,132,100.00,General,Cash,,,,577 Church St,Yourtown,ST,12345,\n2026-04-19,Linda & Thomas Foster,105,150.00,General,Cash,,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-04-19,Lisa & Mark Parker,,40.00,General,Check,6262,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-04-19,Mark Walsh,122,100.00,General,Cash,,,,750 Elm St,Yourtown,ST,12345,\n2026-04-19,Matthew Sullivan,,40.00,General,Cash,,,,961 Elm St,Yourtown,ST,12345,\n2026-04-19,Melissa Mitchell,,50.00,General,Check,9497,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-04-19,Michelle Daniels,,100.00,General,Cash,,,,326 Maple Ave,Yourtown,ST,12345,michelle.daniels@example.com\n2026-04-19,Nancy Nguyen,113,20.00,General,Check,3607,,,470 Maple Ave,Yourtown,ST,12345,nancy.nguyen@example.com\n2026-04-19,Patricia Dawson,,20.00,General,Cash,,,,915 Hillside Dr,Yourtown,ST,12345,patricia.dawson@example.com\n2026-04-19,Richard Iverson,108,100.00,General,Cash,,,,779 Park Pl,Yourtown,ST,12345,\n2026-04-26,Andrew Fleming,128,20.00,General,Cash,,,,878 Elm St,Yourtown,ST,12345,\n2026-04-26,Anthony & Michelle Underwood,120,75.00,General,Check,9642,,,773 Meadow Ct,Yourtown,ST,12345,\n2026-04-26,Carol & Kenneth Brooks,125,20.00,General,Cash,,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-04-26,James & Barbara Anderson,,40.00,General,Check,6897,,,131 Elm St,Yourtown,ST,12345,\n2026-04-26,Joseph & Betty Keller,110,75.00,General,Cash,,,,12 Park Pl,Yourtown,ST,12345,\n2026-04-26,Joshua & Mary Holland,,20.00,General,Cash,,,,442 Oak St,Yourtown,ST,12345,\n2026-04-26,Linda & Thomas Foster,105,150.00,General,Check,3657,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-04-26,Lisa & Mark Parker,,40.00,General,Check,2584,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-04-26,Mark Walsh,122,20.00,General,Cash,,,,750 Elm St,Yourtown,ST,12345,\n2026-04-26,Matthew Sullivan,,40.00,General,Cash,,,,961 Elm St,Yourtown,ST,12345,\n2026-04-26,Melissa Mitchell,,50.00,General,Check,8417,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-04-26,Nancy Nguyen,113,20.00,General,Cash,,,,470 Maple Ave,Yourtown,ST,12345,nancy.nguyen@example.com\n2026-04-26,Patricia Dawson,,20.00,General,Check,7374,,,915 Hillside Dr,Yourtown,ST,12345,patricia.dawson@example.com\n2026-05-03,Amanda Jordan,131,400.00,General,Online,,,,418 Park Pl,Yourtown,ST,12345,amanda.jordan@example.com\n2026-05-03,Andrew Fleming,128,20.00,General,Check,8774,,,878 Elm St,Yourtown,ST,12345,\n2026-05-03,Anthony & Michelle Underwood,120,75.00,General,Check,7451,,,773 Meadow Ct,Yourtown,ST,12345,\n2026-05-03,Ashley Vasquez,,160.00,General,Online,,,,663 Oak St,Yourtown,ST,12345,ashley.vasquez@example.com\n2026-05-03,Carol & Kenneth Brooks,125,20.00,General,Check,8774,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-05-03,Daniel Quinn,116,400.00,General,Online,,,,225 Willow Way,Yourtown,ST,12345,\n2026-05-03,Deborah & William Patel,135,40.00,General,Cash,,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-05-03,Donna Young,123,50.00,General,Check,4765,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-05-03,James Russell,,600.00,General,Online,,,,906 Church St,Yourtown,ST,12345,\n2026-05-03,Joseph & Betty Keller,110,75.00,General,Check,8471,,,12 Park Pl,Yourtown,ST,12345,\n2026-05-03,Joshua & Mary Holland,,20.00,General,Check,1813,,,442 Oak St,Yourtown,ST,12345,\n2026-05-03,Karen Lopez,111,300.00,General,Online,,,,92 Oak St,Yourtown,ST,12345,karen.lopez@example.com\n2026-05-03,Mary Baker,101,200.00,General,Online,,,,524 Meadow Ct,Yourtown,ST,12345,mary.baker@example.com\n2026-05-03,Matthew Sullivan,,40.00,General,Check,8601,,,961 Elm St,Yourtown,ST,12345,\n2026-05-03,Melissa Mitchell,,50.00,General,Check,7671,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-05-03,Patricia Dawson,,20.00,General,Check,1944,,,915 Hillside Dr,Yourtown,ST,12345,patricia.dawson@example.com\n2026-05-03,Paul Coleman,126,200.00,General,Online,,,,154 Park Pl,Yourtown,ST,12345,\n2026-05-03,Richard Iverson,108,100.00,General,Check,9650,,,779 Park Pl,Yourtown,ST,12345,\n2026-05-03,William Garcia,,160.00,General,Online,,,,440 Park Pl,Yourtown,ST,12345,\n2026-05-08,Amanda Jordan,131,50.00,Building Fund,Online,,,,418 Park Pl,Yourtown,ST,12345,amanda.jordan@example.com\n2026-05-10,Carol & Kenneth Brooks,125,20.00,General,Cash,,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-05-10,Deborah & William Patel,135,40.00,General,Check,1322,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-05-10,Donna Young,123,50.00,General,Check,7466,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-05-10,James & Barbara Anderson,,40.00,General,Check,8645,,,131 Elm St,Yourtown,ST,12345,\n2026-05-10,Joseph & Betty Keller,110,75.00,General,Cash,,,,12 Park Pl,Yourtown,ST,12345,\n2026-05-10,Joshua & Mary Holland,,20.00,General,Check,5763,,,442 Oak St,Yourtown,ST,12345,\n2026-05-10,Linda & Thomas Foster,105,150.00,General,Check,6852,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-05-10,Lisa & Mark Parker,,40.00,General,Cash,,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-05-10,Mark Walsh,122,20.00,General,Cash,,,,750 Elm St,Yourtown,ST,12345,\n2026-05-10,Matthew Sullivan,,40.00,General,Check,3798,,,961 Elm St,Yourtown,ST,12345,\n2026-05-10,Melissa Mitchell,,50.00,General,Check,4274,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-05-10,Nancy Nguyen,113,20.00,General,Check,3083,,,470 Maple Ave,Yourtown,ST,12345,nancy.nguyen@example.com\n2026-05-10,Patricia Dawson,,20.00,General,Check,1387,,,915 Hillside Dr,Yourtown,ST,12345,patricia.dawson@example.com\n2026-05-10,Richard Iverson,108,100.00,General,Check,2742,,,779 Park Pl,Yourtown,ST,12345,\n2026-05-10,Robert Carter,102,40.00,General,Cash,,,,672 Oak St,Yourtown,ST,12345,\n2026-05-16,Richard Iverson,108,150.00,Spring Dinner,Online,,,40.00,779 Park Pl,Yourtown,ST,12345,\n2026-05-17,Andrew Fleming,128,20.00,General,Check,2387,,,878 Elm St,Yourtown,ST,12345,\n2026-05-17,Barbara Hughes,107,60.00,General,Cash,,,,570 Church St,Yourtown,ST,12345,barbara.hughes@example.com\n2026-05-17,Carol & Kenneth Brooks,125,20.00,General,Check,4709,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-05-17,Deborah & William Patel,135,40.00,General,Check,9371,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-05-17,Donna Young,123,50.00,General,Cash,,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-05-17,James & Barbara Anderson,,40.00,General,Check,8114,,,131 Elm St,Yourtown,ST,12345,\n2026-05-17,Joseph & Betty Keller,110,75.00,General,Cash,,,,12 Park Pl,Yourtown,ST,12345,\n2026-05-17,Joshua & Mary Holland,,20.00,General,Cash,,,,442 Oak St,Yourtown,ST,12345,\n2026-05-17,Linda & Thomas Foster,105,150.00,General,Check,4091,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-05-17,Lisa & Mark Parker,,40.00,General,Cash,,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-05-17,Mary Stewart,137,40.00,General,Cash,,,,417 Meadow Ct,Yourtown,ST,12345,mary.stewart@example.com\n2026-05-17,Matthew Sullivan,,40.00,General,Cash,,,,961 Elm St,Yourtown,ST,12345,\n2026-05-17,Melissa Mitchell,,50.00,General,Check,2411,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-05-17,Nancy Nguyen,113,20.00,General,Cash,,,,470 Maple Ave,Yourtown,ST,12345,nancy.nguyen@example.com\n2026-05-17,Patricia Dawson,,20.00,General,Check,5744,,,915 Hillside Dr,Yourtown,ST,12345,patricia.dawson@example.com\n2026-05-24,Andrew Fleming,128,20.00,General,Cash,,,,878 Elm St,Yourtown,ST,12345,\n2026-05-24,Anthony & Michelle Underwood,120,75.00,General,Check,5940,,,773 Meadow Ct,Yourtown,ST,12345,\n2026-05-24,Barbara Hughes,107,100.00,General,Cash,,,,570 Church St,Yourtown,ST,12345,barbara.hughes@example.com\n2026-05-24,Carol & Kenneth Brooks,125,20.00,General,Check,2191,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-05-24,Deborah & William Patel,135,40.00,General,Check,1592,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-05-24,Donna Young,123,50.00,General,Check,8599,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-05-24,James & Barbara Anderson,,40.00,General,Check,5752,,,131 Elm St,Yourtown,ST,12345,\n2026-05-24,Joseph & Betty Keller,110,75.00,General,Check,5175,,,12 Park Pl,Yourtown,ST,12345,\n2026-05-24,Joshua & Mary Holland,,20.00,General,Cash,,,,442 Oak St,Yourtown,ST,12345,\n2026-05-24,Lisa & Mark Parker,,40.00,General,Cash,,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-05-24,Mary Stewart,137,60.00,General,Cash,,,,417 Meadow Ct,Yourtown,ST,12345,mary.stewart@example.com\n2026-05-24,Matthew Sullivan,,40.00,General,Check,7395,,,961 Elm St,Yourtown,ST,12345,\n2026-05-24,Melissa Mitchell,,50.00,General,Check,1895,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-05-24,Nancy Nguyen,113,20.00,General,Check,5129,,,470 Maple Ave,Yourtown,ST,12345,nancy.nguyen@example.com\n2026-05-24,Patricia Dawson,,20.00,General,Check,5865,,,915 Hillside Dr,Yourtown,ST,12345,patricia.dawson@example.com\n2026-05-24,Thomas Morgan,,20.00,General,Cash,,,,304 Oak St,Yourtown,ST,12345,\n2026-05-31,Andrew Fleming,128,20.00,General,Check,5749,,,878 Elm St,Yourtown,ST,12345,\n2026-05-31,Anthony & Michelle Underwood,120,75.00,General,Check,5688,,,773 Meadow Ct,Yourtown,ST,12345,\n2026-05-31,Carol & Kenneth Brooks,125,20.00,General,Cash,,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-05-31,Deborah & William Patel,135,40.00,General,Check,7306,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-05-31,Donna Young,123,50.00,General,Cash,,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-05-31,James & Barbara Anderson,,40.00,General,Check,8183,,,131 Elm St,Yourtown,ST,12345,\n2026-05-31,Joshua & Mary Holland,,20.00,General,Check,2085,,,442 Oak St,Yourtown,ST,12345,\n2026-05-31,Linda & Thomas Foster,105,150.00,General,Cash,,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-05-31,Lisa & Mark Parker,,40.00,General,Check,8957,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-05-31,Mark Walsh,122,40.00,General,Cash,,,,750 Elm St,Yourtown,ST,12345,\n2026-05-31,Matthew Sullivan,,40.00,General,Cash,,,,961 Elm St,Yourtown,ST,12345,\n2026-05-31,Melissa Mitchell,,50.00,General,Check,8476,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-05-31,Nancy Nguyen,113,20.00,General,Cash,,,,470 Maple Ave,Yourtown,ST,12345,nancy.nguyen@example.com\n2026-05-31,Patricia Dawson,,20.00,General,Check,1332,,,915 Hillside Dr,Yourtown,ST,12345,patricia.dawson@example.com\n2026-05-31,Richard Iverson,108,100.00,General,Check,4435,,,779 Park Pl,Yourtown,ST,12345,\n2026-05-31,Thomas Morgan,,20.00,General,Cash,,,,304 Oak St,Yourtown,ST,12345,\n2026-06-04,Robert Carter,102,500.00,Missions,Online,,,,672 Oak St,Yourtown,ST,12345,\n2026-06-07,Amanda Jordan,131,400.00,General,Online,,,,418 Park Pl,Yourtown,ST,12345,amanda.jordan@example.com\n2026-06-07,Andrew Fleming,128,20.00,General,Cash,,,,878 Elm St,Yourtown,ST,12345,\n2026-06-07,Anthony & Michelle Underwood,120,75.00,General,Check,8086,,,773 Meadow Ct,Yourtown,ST,12345,\n2026-06-07,Ashley Vasquez,,160.00,General,Online,,,,663 Oak St,Yourtown,ST,12345,ashley.vasquez@example.com\n2026-06-07,Carol & Kenneth Brooks,125,20.00,General,Cash,,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-06-07,Daniel Quinn,116,400.00,General,Online,,,,225 Willow Way,Yourtown,ST,12345,\n2026-06-07,Deborah & William Patel,135,40.00,General,Check,6376,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-06-07,Donna Young,123,50.00,General,Check,5361,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-06-07,James & Barbara Anderson,,40.00,General,Cash,,,,131 Elm St,Yourtown,ST,12345,\n2026-06-07,James Russell,,600.00,General,Online,,,,906 Church St,Yourtown,ST,12345,\n2026-06-07,Joseph & Betty Keller,110,75.00,General,Check,6667,,,12 Park Pl,Yourtown,ST,12345,\n2026-06-07,Joshua & Mary Holland,,20.00,General,Cash,,,,442 Oak St,Yourtown,ST,12345,\n2026-06-07,Karen Lopez,111,300.00,General,Online,,,,92 Oak St,Yourtown,ST,12345,karen.lopez@example.com\n2026-06-07,Linda & Thomas Foster,105,150.00,General,Check,6827,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-06-07,Lisa & Mark Parker,,40.00,General,Check,3041,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-06-07,Mary Baker,101,200.00,General,Online,,,,524 Meadow Ct,Yourtown,ST,12345,mary.baker@example.com\n2026-06-07,Mary Stewart,137,40.00,General,Cash,,,,417 Meadow Ct,Yourtown,ST,12345,mary.stewart@example.com\n2026-06-07,Matt Sullivan,,30.00,General,Check,1771,,,961 Elm St,Yourtown,ST,12345,\n2026-06-07,Matthew Sullivan,,40.00,General,Check,4074,,,961 Elm St,Yourtown,ST,12345,\n2026-06-07,Melissa Mitchell,,50.00,General,Check,9700,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-06-07,Michelle Daniels,,100.00,General,Cash,,,,326 Maple Ave,Yourtown,ST,12345,michelle.daniels@example.com\n2026-06-07,Nancy Nguyen,113,20.00,General,Check,7244,,,470 Maple Ave,Yourtown,ST,12345,nancy.nguyen@example.com\n2026-06-07,Patricia Dawson,,20.00,General,Check,4234,,,915 Hillside Dr,Yourtown,ST,12345,patricia.dawson@example.com\n2026-06-07,Paul Coleman,126,200.00,General,Online,,,,154 Park Pl,Yourtown,ST,12345,\n2026-06-07,Richard Iverson,108,100.00,General,Cash,,,,779 Park Pl,Yourtown,ST,12345,\n2026-06-07,Robert Carter,102,60.00,General,Cash,,,,672 Oak St,Yourtown,ST,12345,\n2026-06-07,William Garcia,,160.00,General,Online,,,,440 Park Pl,Yourtown,ST,12345,\n2026-06-08,William Garcia,,250.00,Missions,Online,,,,440 Park Pl,Yourtown,ST,12345,\n2026-06-14,Andrew Fleming,128,20.00,General,Cash,,,,878 Elm St,Yourtown,ST,12345,\n2026-06-14,Anthony & Michelle Underwood,120,75.00,General,Check,7158,,,773 Meadow Ct,Yourtown,ST,12345,\n2026-06-14,Deborah & William Patel,135,40.00,General,Check,3777,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-06-14,Donna Young,123,50.00,General,Cash,,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-06-14,James & Barbara Anderson,,40.00,General,Check,7975,,,131 Elm St,Yourtown,ST,12345,\n2026-06-14,Joseph & Betty Keller,110,75.00,General,Cash,,,,12 Park Pl,Yourtown,ST,12345,\n2026-06-14,Joshua & Mary Holland,,20.00,General,Cash,,,,442 Oak St,Yourtown,ST,12345,\n2026-06-14,Linda & Thomas Foster,105,150.00,General,Cash,,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-06-14,Lisa & Mark Parker,,40.00,General,Check,3447,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-06-14,Mark Walsh,122,100.00,General,Cash,,,,750 Elm St,Yourtown,ST,12345,\n2026-06-14,Matthew Sullivan,,40.00,General,Check,8761,,,961 Elm St,Yourtown,ST,12345,\n2026-06-14,Melissa Mitchell,,50.00,General,Check,8650,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-06-14,Nancy Nguyen,113,20.00,General,Check,8275,,,470 Maple Ave,Yourtown,ST,12345,nancy.nguyen@example.com\n2026-06-14,Patricia Dawson,,20.00,General,Cash,,,,915 Hillside Dr,Yourtown,ST,12345,patricia.dawson@example.com\n2026-06-14,Richard Iverson,108,100.00,General,Check,5434,,,779 Park Pl,Yourtown,ST,12345,\n2026-06-14,Thomas Morgan,,20.00,General,Cash,,,,304 Oak St,Yourtown,ST,12345,\n2026-06-18,Emily Grant,129,50.00,Missions,Online,,,,382 Church St,Yourtown,ST,12345,emily.grant@example.com\n2026-06-21,Andrew Fleming,128,20.00,General,Check,6749,,,878 Elm St,Yourtown,ST,12345,\n2026-06-21,Betty Reyes,117,60.00,General,Cash,,,,267 Elm St,Yourtown,ST,12345,betty.reyes@example.com\n2026-06-21,Carol & Kenneth Brooks,125,20.00,General,Cash,,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-06-21,Deborah & William Patel,135,40.00,General,Check,9545,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-06-21,Joshua & Mary Holland,,20.00,General,Cash,,,,442 Oak St,Yourtown,ST,12345,\n2026-06-21,Linda & Thomas Foster,105,150.00,General,Cash,,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-06-21,Lisa & Mark Parker,,40.00,General,Check,7940,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-06-21,Mark Walsh,122,20.00,General,Cash,,,,750 Elm St,Yourtown,ST,12345,\n2026-06-21,Matthew Sullivan,,40.00,General,Cash,,,,961 Elm St,Yourtown,ST,12345,\n2026-06-21,Melissa Mitchell,,50.00,General,Check,5948,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-06-21,Michelle Daniels,,100.00,General,Cash,,,,326 Maple Ave,Yourtown,ST,12345,michelle.daniels@example.com\n2026-06-21,Nancy Nguyen,113,20.00,General,Check,4726,,,470 Maple Ave,Yourtown,ST,12345,nancy.nguyen@example.com\n2026-06-21,Richard Iverson,108,100.00,General,Cash,,,,779 Park Pl,Yourtown,ST,12345,\n2026-06-21,Robert Carter,102,100.00,General,Cash,,,,672 Oak St,Yourtown,ST,12345,\n2026-06-28,Barbara Hughes,107,40.00,General,Cash,,,,570 Church St,Yourtown,ST,12345,barbara.hughes@example.com\n2026-06-28,Carol & Kenneth Brooks,125,20.00,General,Check,6321,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-06-28,Deborah & William Patel,135,40.00,General,Check,1789,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-06-28,Donna Young,123,50.00,General,Check,5351,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-06-28,James & Barbara Anderson,,40.00,General,Check,5365,,,131 Elm St,Yourtown,ST,12345,\n2026-06-28,Joshua & Mary Holland,,20.00,General,Check,2240,,,442 Oak St,Yourtown,ST,12345,\n2026-06-28,Linda & Thomas Foster,105,150.00,General,Check,9832,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-06-28,Lisa & Mark Parker,,40.00,General,Check,2493,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-06-28,Matthew Sullivan,,40.00,General,Cash,,,,961 Elm St,Yourtown,ST,12345,\n2026-06-28,Melissa Mitchell,,50.00,General,Cash,,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-06-28,Patricia Dawson,,20.00,General,Check,2937,,,915 Hillside Dr,Yourtown,ST,12345,patricia.dawson@example.com\n2026-06-28,Richard Iverson,108,100.00,General,Cash,,,,779 Park Pl,Yourtown,ST,12345,\n2026-07-05,Amanda Jordan,131,400.00,General,Online,,,,418 Park Pl,Yourtown,ST,12345,amanda.jordan@example.com\n2026-07-05,Andrew Fleming,128,20.00,General,Cash,,,,878 Elm St,Yourtown,ST,12345,\n2026-07-05,Anthony & Michelle Underwood,120,75.00,General,Cash,,,,773 Meadow Ct,Yourtown,ST,12345,\n2026-07-05,Ashley Vasquez,,160.00,General,Online,,,,663 Oak St,Yourtown,ST,12345,ashley.vasquez@example.com\n2026-07-05,Carol & Kenneth Brooks,125,20.00,General,Check,7339,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-07-05,Daniel Quinn,116,400.00,General,Online,,,,225 Willow Way,Yourtown,ST,12345,\n2026-07-05,Donna Young,123,50.00,General,Cash,,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-07-05,James Russell,,600.00,General,Online,,,,906 Church St,Yourtown,ST,12345,\n2026-07-05,Joseph & Betty Keller,110,75.00,General,Check,1609,,,12 Park Pl,Yourtown,ST,12345,\n2026-07-05,Joshua & Mary Holland,,20.00,General,Check,4621,,,442 Oak St,Yourtown,ST,12345,\n2026-07-05,Karen Lopez,111,300.00,General,Online,,,,92 Oak St,Yourtown,ST,12345,karen.lopez@example.com\n2026-07-05,Kenneth Lambert,132,60.00,General,Cash,,,,577 Church St,Yourtown,ST,12345,\n2026-07-05,Linda & Thomas Foster,105,150.00,General,Check,2911,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-07-05,Lisa & Mark Parker,,40.00,General,Check,7931,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-07-05,Mary Baker,101,200.00,General,Online,,,,524 Meadow Ct,Yourtown,ST,12345,mary.baker@example.com\n2026-07-05,Mary Stewart,137,20.00,General,Cash,,,,417 Meadow Ct,Yourtown,ST,12345,mary.stewart@example.com\n2026-07-05,Melissa Mitchell,,50.00,General,Check,7310,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-07-05,Nancy Nguyen,113,20.00,General,Check,7311,,,470 Maple Ave,Yourtown,ST,12345,nancy.nguyen@example.com\n2026-07-05,Patricia Dawson,,20.00,General,Cash,,,,915 Hillside Dr,Yourtown,ST,12345,patricia.dawson@example.com\n2026-07-05,Paul Coleman,126,200.00,General,Online,,,,154 Park Pl,Yourtown,ST,12345,\n2026-07-05,Richard Iverson,108,100.00,General,Check,6959,,,779 Park Pl,Yourtown,ST,12345,\n2026-07-05,William Garcia,,160.00,General,Online,,,,440 Park Pl,Yourtown,ST,12345,\n2026-07-12,Andrew Fleming,128,20.00,General,Check,4546,,,878 Elm St,Yourtown,ST,12345,\n2026-07-12,Anthony & Michelle Underwood,120,75.00,General,Cash,,,,773 Meadow Ct,Yourtown,ST,12345,\n2026-07-12,Carol & Kenneth Brooks,125,20.00,General,Check,1410,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-07-12,Deborah & William Patel,135,40.00,General,Check,6619,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-07-12,James & Barbara Anderson,,40.00,General,Check,7738,,,131 Elm St,Yourtown,ST,12345,\n2026-07-12,Joseph & Betty Keller,110,75.00,General,Check,2150,,,12 Park Pl,Yourtown,ST,12345,\n2026-07-12,Joshua & Mary Holland,,20.00,General,Check,4530,,,442 Oak St,Yourtown,ST,12345,\n2026-07-12,Linda & Thomas Foster,105,150.00,General,Cash,,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-07-12,Matthew Sullivan,,40.00,General,Cash,,,,961 Elm St,Yourtown,ST,12345,\n2026-07-12,Melissa Mitchell,,50.00,General,Cash,,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-07-12,Patricia Dawson,,20.00,General,Cash,,,,915 Hillside Dr,Yourtown,ST,12345,patricia.dawson@example.com\n2026-07-19,Andrew Fleming,128,20.00,General,Check,8079,,,878 Elm St,Yourtown,ST,12345,\n2026-07-19,Carol & Kenneth Brooks,125,20.00,General,Check,1028,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-07-19,Deborah & William Patel,135,40.00,General,Check,9510,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-07-19,Donna Young,123,50.00,General,Check,9469,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-07-19,James & Barbara Anderson,,40.00,General,Check,2510,,,131 Elm St,Yourtown,ST,12345,\n2026-07-19,Joseph & Betty Keller,110,75.00,General,Check,2782,,,12 Park Pl,Yourtown,ST,12345,\n2026-07-19,Joshua & Mary Holland,,20.00,General,Cash,,,,442 Oak St,Yourtown,ST,12345,\n2026-07-19,Linda & Thomas Foster,105,150.00,General,Check,7136,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-07-19,Lisa & Mark Parker,,40.00,General,Check,2005,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-07-19,Mary Stewart,137,20.00,General,Cash,,,,417 Meadow Ct,Yourtown,ST,12345,mary.stewart@example.com\n2026-07-19,Matthew Sullivan,,40.00,General,Cash,,,,961 Elm St,Yourtown,ST,12345,\n2026-07-19,Melissa Mitchell,,50.00,General,Cash,,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-07-19,Nancy Nguyen,113,20.00,General,Check,5872,,,470 Maple Ave,Yourtown,ST,12345,nancy.nguyen@example.com\n2026-07-19,Richard Iverson,108,100.00,General,Cash,,,,779 Park Pl,Yourtown,ST,12345,\n2026-07-19,Thomas Morgan,,40.00,General,Cash,,,,304 Oak St,Yourtown,ST,12345,\n2026-07-26,Andrew Fleming,128,20.00,General,Cash,,,,878 Elm St,Yourtown,ST,12345,\n2026-07-26,Anthony & Michelle Underwood,120,75.00,General,Check,4912,,,773 Meadow Ct,Yourtown,ST,12345,\n2026-07-26,Carol & Kenneth Brooks,125,20.00,General,Check,3594,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-07-26,Deborah & William Patel,135,40.00,General,Check,4602,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-07-26,Donna Young,123,50.00,General,Cash,,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-07-26,James & Barbara Anderson,,40.00,General,Cash,,,,131 Elm St,Yourtown,ST,12345,\n2026-07-26,Joseph & Betty Keller,110,75.00,General,Cash,,,,12 Park Pl,Yourtown,ST,12345,\n2026-07-26,Joshua & Mary Holland,,20.00,General,Check,6224,,,442 Oak St,Yourtown,ST,12345,\n2026-07-26,Linda & Thomas Foster,105,150.00,General,Check,4542,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-07-26,Lisa & Mark Parker,,40.00,General,Check,2614,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-07-26,Matthew Sullivan,,40.00,General,Check,5522,,,961 Elm St,Yourtown,ST,12345,\n2026-07-26,Melissa Mitchell,,50.00,General,Cash,,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-07-26,Nancy Nguyen,113,20.00,General,Cash,,,,470 Maple Ave,Yourtown,ST,12345,nancy.nguyen@example.com\n2026-07-26,Patricia Dawson,,20.00,General,Check,3069,,,915 Hillside Dr,Yourtown,ST,12345,patricia.dawson@example.com\n2026-07-26,Richard Iverson,108,100.00,General,Check,3490,,,779 Park Pl,Yourtown,ST,12345,\n2026-08-02,Amanda Jordan,131,400.00,General,Online,,,,418 Park Pl,Yourtown,ST,12345,amanda.jordan@example.com\n2026-08-02,Andrew Fleming,128,20.00,General,Cash,,,,878 Elm St,Yourtown,ST,12345,\n2026-08-02,Anthony & Michelle Underwood,120,75.00,General,Cash,,,,773 Meadow Ct,Yourtown,ST,12345,\n2026-08-02,Ashley Vasquez,,160.00,General,Online,,,,663 Oak St,Yourtown,ST,12345,ashley.vasquez@example.com\n2026-08-02,Carol & Kenneth Brooks,125,20.00,General,Cash,,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-08-02,Daniel Quinn,116,400.00,General,Online,,,,225 Willow Way,Yourtown,ST,12345,\n2026-08-02,Deborah & William Patel,135,40.00,General,Check,4423,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-08-02,Donna Young,123,50.00,General,Cash,,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-08-02,James & Barbara Anderson,,40.00,General,Check,4257,,,131 Elm St,Yourtown,ST,12345,\n2026-08-02,James Russell,,600.00,General,Online,,,,906 Church St,Yourtown,ST,12345,\n2026-08-02,Joseph & Betty Keller,110,75.00,General,Check,8841,,,12 Park Pl,Yourtown,ST,12345,\n2026-08-02,Karen Lopez,111,300.00,General,Online,,,,92 Oak St,Yourtown,ST,12345,karen.lopez@example.com\n2026-08-02,Linda & Thomas Foster,105,150.00,General,Cash,,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-08-02,Mark Walsh,122,100.00,General,Cash,,,,750 Elm St,Yourtown,ST,12345,\n2026-08-02,Mary Baker,101,200.00,General,Online,,,,524 Meadow Ct,Yourtown,ST,12345,mary.baker@example.com\n2026-08-02,Matthew Sullivan,,40.00,General,Check,6003,,,961 Elm St,Yourtown,ST,12345,\n2026-08-02,Nancy Nguyen,113,20.00,General,Check,5856,,,470 Maple Ave,Yourtown,ST,12345,nancy.nguyen@example.com\n2026-08-02,Patricia Dawson,,20.00,General,Check,7179,,,915 Hillside Dr,Yourtown,ST,12345,patricia.dawson@example.com\n2026-08-02,Paul Coleman,126,200.00,General,Online,,,,154 Park Pl,Yourtown,ST,12345,\n2026-08-02,Richard Iverson,108,100.00,General,Cash,,,,779 Park Pl,Yourtown,ST,12345,\n2026-08-02,Thomas Morgan,,60.00,General,Cash,,,,304 Oak St,Yourtown,ST,12345,\n2026-08-02,Thomas Morgan,,-50.00,General,Online,,,,304 Oak St,Yourtown,ST,12345,\n2026-08-02,Thomas Morgan,,50.00,General,Online,,,,304 Oak St,Yourtown,ST,12345,\n2026-08-02,William Garcia,,160.00,General,Online,,,,440 Park Pl,Yourtown,ST,12345,\n2026-08-09,Andrew Fleming,128,20.00,General,Check,8626,,,878 Elm St,Yourtown,ST,12345,\n2026-08-09,Betty Reyes,117,40.00,General,Cash,,,,267 Elm St,Yourtown,ST,12345,betty.reyes@example.com\n2026-08-09,Carol & Kenneth Brooks,125,20.00,General,Check,9712,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-08-09,Deborah & William Patel,135,40.00,General,Check,1048,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-08-09,James & Barbara Anderson,,40.00,General,Cash,,,,131 Elm St,Yourtown,ST,12345,\n2026-08-09,Joseph & Betty Keller,110,75.00,General,Check,6216,,,12 Park Pl,Yourtown,ST,12345,\n2026-08-09,Joshua & Mary Holland,,20.00,General,Cash,,,,442 Oak St,Yourtown,ST,12345,\n2026-08-09,Linda & Thomas Foster,105,150.00,General,Check,2741,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-08-09,Lisa & Mark Parker,,40.00,General,Check,2125,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-08-09,Matthew Sullivan,,40.00,General,Check,7432,,,961 Elm St,Yourtown,ST,12345,\n2026-08-09,Melissa Mitchell,,50.00,General,Check,2457,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-08-09,Patricia Dawson,,20.00,General,Check,4597,,,915 Hillside Dr,Yourtown,ST,12345,patricia.dawson@example.com\n2026-08-09,Robert Carter,102,60.00,General,Cash,,,,672 Oak St,Yourtown,ST,12345,\n2026-08-16,Anthony & Michelle Underwood,120,75.00,General,Check,4187,,,773 Meadow Ct,Yourtown,ST,12345,\n2026-08-16,Betty Reyes,117,60.00,General,Cash,,,,267 Elm St,Yourtown,ST,12345,betty.reyes@example.com\n2026-08-16,Deborah & William Patel,135,40.00,General,Check,3083,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-08-16,Donna Young,123,50.00,General,Check,1243,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-08-16,James & Barbara Anderson,,40.00,General,Cash,,,,131 Elm St,Yourtown,ST,12345,\n2026-08-16,Joseph & Betty Keller,110,75.00,General,Check,7419,,,12 Park Pl,Yourtown,ST,12345,\n2026-08-16,Joshua & Mary Holland,,20.00,General,Check,3312,,,442 Oak St,Yourtown,ST,12345,\n2026-08-16,Lisa & Mark Parker,,40.00,General,Cash,,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-08-16,Michelle Daniels,,100.00,General,Cash,,,,326 Maple Ave,Yourtown,ST,12345,michelle.daniels@example.com\n2026-08-16,Nancy Nguyen,113,20.00,General,Check,9977,,,470 Maple Ave,Yourtown,ST,12345,nancy.nguyen@example.com\n2026-08-16,Patricia Dawson,,20.00,General,Check,9895,,,915 Hillside Dr,Yourtown,ST,12345,patricia.dawson@example.com\n2026-08-16,Richard Iverson,108,100.00,General,Check,2000,,,779 Park Pl,Yourtown,ST,12345,\n2026-08-23,Andrew Fleming,128,20.00,General,Check,2945,,,878 Elm St,Yourtown,ST,12345,\n2026-08-23,Anthony & Michelle Underwood,120,75.00,General,Check,2297,,,773 Meadow Ct,Yourtown,ST,12345,\n2026-08-23,Carol & Kenneth Brooks,125,20.00,General,Check,2913,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-08-23,Deborah & William Patel,135,40.00,General,Check,7056,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-08-23,Donna Young,123,50.00,General,Cash,,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-08-23,Joseph & Betty Keller,110,75.00,General,Cash,,,,12 Park Pl,Yourtown,ST,12345,\n2026-08-23,Joshua & Mary Holland,,20.00,General,Check,5350,,,442 Oak St,Yourtown,ST,12345,\n2026-08-23,Linda & Thomas Foster,105,150.00,General,Cash,,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-08-23,Lisa & Mark Parker,,40.00,General,Check,2785,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-08-23,Mark Walsh,122,20.00,General,Cash,,,,750 Elm St,Yourtown,ST,12345,\n2026-08-23,Nancy Nguyen,113,20.00,General,Check,5824,,,470 Maple Ave,Yourtown,ST,12345,nancy.nguyen@example.com\n2026-08-23,Patricia Dawson,,20.00,General,Cash,,,,915 Hillside Dr,Yourtown,ST,12345,patricia.dawson@example.com\n2026-08-23,Richard Iverson,108,100.00,General,Check,5593,,,779 Park Pl,Yourtown,ST,12345,\n2026-08-23,Thomas Morgan,,20.00,General,Cash,,,,304 Oak St,Yourtown,ST,12345,\n2026-08-30,Andrew Fleming,128,20.00,General,Cash,,,,878 Elm St,Yourtown,ST,12345,\n2026-08-30,Anthony & Michelle Underwood,120,75.00,General,Check,4694,,,773 Meadow Ct,Yourtown,ST,12345,\n2026-08-30,Carol & Kenneth Brooks,125,20.00,General,Check,5733,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-08-30,Deborah & William Patel,135,40.00,General,Check,6101,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-08-30,James & Barbara Anderson,,40.00,General,Cash,,,,131 Elm St,Yourtown,ST,12345,\n2026-08-30,Linda & Thomas Foster,105,150.00,General,Check,5939,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-08-30,Lisa & Mark Parker,,40.00,General,Check,1179,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-08-30,Matthew Sullivan,,40.00,General,Check,6028,,,961 Elm St,Yourtown,ST,12345,\n2026-08-30,Melissa Mitchell,,50.00,General,Check,5504,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-08-30,Nancy Nguyen,113,20.00,General,Check,4683,,,470 Maple Ave,Yourtown,ST,12345,nancy.nguyen@example.com\n2026-08-30,Richard Iverson,108,100.00,General,Check,3280,,,779 Park Pl,Yourtown,ST,12345,\n2026-08-30,Thomas Morgan,,100.00,General,Cash,,,,304 Oak St,Yourtown,ST,12345,\n2026-09-06,Amanda Jordan,131,400.00,General,Online,,,,418 Park Pl,Yourtown,ST,12345,amanda.jordan@example.com\n2026-09-06,Andrew Fleming,128,20.00,General,Check,2487,,,878 Elm St,Yourtown,ST,12345,\n2026-09-06,Ashley Vasquez,,160.00,General,Online,,,,663 Oak St,Yourtown,ST,12345,ashley.vasquez@example.com\n2026-09-06,Carol & Kenneth Brooks,125,20.00,General,Check,9662,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-09-06,Daniel Quinn,116,400.00,General,Online,,,,225 Willow Way,Yourtown,ST,12345,\n2026-09-06,Deborah & William Patel,135,40.00,General,Check,5316,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-09-06,Donna Young,123,50.00,General,Check,3528,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-09-06,James & Barbara Anderson,,40.00,General,Check,6135,,,131 Elm St,Yourtown,ST,12345,\n2026-09-06,James Russell,,600.00,General,Online,,,,906 Church St,Yourtown,ST,12345,\n2026-09-06,Joseph & Betty Keller,110,75.00,General,Check,2165,,,12 Park Pl,Yourtown,ST,12345,\n2026-09-06,Joshua & Mary Holland,,20.00,General,Check,5375,,,442 Oak St,Yourtown,ST,12345,\n2026-09-06,Karen Lopez,111,300.00,General,Online,,,,92 Oak St,Yourtown,ST,12345,karen.lopez@example.com\n2026-09-06,Linda & Thomas Foster,105,150.00,General,Check,8772,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-09-06,Mary Baker,101,200.00,General,Online,,,,524 Meadow Ct,Yourtown,ST,12345,mary.baker@example.com\n2026-09-06,Matthew Sullivan,,40.00,General,Cash,,,,961 Elm St,Yourtown,ST,12345,\n2026-09-06,Melissa Mitchell,,50.00,General,Check,2943,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-09-06,Patricia Dawson,,20.00,General,Check,5177,,,915 Hillside Dr,Yourtown,ST,12345,patricia.dawson@example.com\n2026-09-06,Paul Coleman,126,200.00,General,Online,,,,154 Park Pl,Yourtown,ST,12345,\n2026-09-06,Richard Iverson,108,100.00,General,Cash,,,,779 Park Pl,Yourtown,ST,12345,\n2026-09-06,William Garcia,,160.00,General,Online,,,,440 Park Pl,Yourtown,ST,12345,\n2026-09-07,Susan Jensen,,250.00,Missions,Online,,,,461 Hillside Dr,Yourtown,ST,12345,susan.jensen@example.com\n2026-09-13,Andrew Fleming,128,20.00,General,Check,3081,,,878 Elm St,Yourtown,ST,12345,\n2026-09-13,Anthony & Michelle Underwoo,,25.00,General,Check,2953,,,773 Meadow Ct,Yourtown,ST,12345,\n2026-09-13,Anthony & Michelle Underwood,120,75.00,General,Check,8449,,,773 Meadow Ct,Yourtown,ST,12345,\n2026-09-13,Betty Reyes,117,20.00,General,Cash,,,,267 Elm St,Yourtown,ST,12345,betty.reyes@example.com\n2026-09-13,Carol & Kenneth Brooks,125,20.00,General,Check,9341,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-09-13,Deborah & William Patel,135,40.00,General,Check,6048,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-09-13,Donna Young,123,50.00,General,Check,5818,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-09-13,James & Barbara Anderson,,40.00,General,Cash,,,,131 Elm St,Yourtown,ST,12345,\n2026-09-13,Joseph & Betty Keller,110,75.00,General,Cash,,,,12 Park Pl,Yourtown,ST,12345,\n2026-09-13,Lisa & Mark Parker,,40.00,General,Check,5229,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-09-13,Mark Walsh,122,20.00,General,Cash,,,,750 Elm St,Yourtown,ST,12345,\n2026-09-13,Melissa Mitchell,,50.00,General,Check,9174,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-09-13,Nancy Nguyen,113,20.00,General,Check,2663,,,470 Maple Ave,Yourtown,ST,12345,nancy.nguyen@example.com\n2026-09-13,Patricia Dawson,,20.00,General,Check,1382,,,915 Hillside Dr,Yourtown,ST,12345,patricia.dawson@example.com\n2026-09-13,Richard Iverson,108,100.00,General,Check,8492,,,779 Park Pl,Yourtown,ST,12345,\n2026-09-18,Thomas Morgan,,50.00,Missions,Online,,,,304 Oak St,Yourtown,ST,12345,\n2026-09-20,Andrew Fleming,128,20.00,General,Cash,,,,878 Elm St,Yourtown,ST,12345,\n2026-09-20,Anthony & Michelle Underwood,120,75.00,General,Check,5754,,,773 Meadow Ct,Yourtown,ST,12345,\n2026-09-20,Carol & Kenneth Brooks,125,20.00,General,Cash,,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-09-20,Deborah & William Patel,135,40.00,General,Check,6235,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-09-20,Donna Young,123,50.00,General,Check,9545,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-09-20,James & Barbara Anderson,,40.00,General,Check,3209,,,131 Elm St,Yourtown,ST,12345,\n2026-09-20,Joseph & Betty Keller,110,75.00,General,Check,3510,,,12 Park Pl,Yourtown,ST,12345,\n2026-09-20,Joshua & Mary Holland,,20.00,General,Cash,,,,442 Oak St,Yourtown,ST,12345,\n2026-09-20,Linda & Thomas Foster,105,150.00,General,Cash,,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-09-20,Lisa & Mark Parker,,40.00,General,Check,2676,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-09-20,Mary Stewart,137,20.00,General,Cash,,,,417 Meadow Ct,Yourtown,ST,12345,mary.stewart@example.com\n2026-09-20,Matthew Sullivan,,40.00,General,Check,5652,,,961 Elm St,Yourtown,ST,12345,\n2026-09-20,Melissa Mitchell,,50.00,General,Check,4097,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-09-20,Nancy Nguyen,113,20.00,General,Check,6492,,,470 Maple Ave,Yourtown,ST,12345,nancy.nguyen@example.com\n2026-09-20,Patricia Dawson,,20.00,General,Cash,,,,915 Hillside Dr,Yourtown,ST,12345,patricia.dawson@example.com\n2026-09-20,Richard Iverson,108,100.00,General,Cash,,,,779 Park Pl,Yourtown,ST,12345,\n2026-09-27,Andrew Fleming,128,20.00,General,Cash,,,,878 Elm St,Yourtown,ST,12345,\n2026-09-27,Anthony & Michelle Underwood,120,75.00,General,Cash,,,,773 Meadow Ct,Yourtown,ST,12345,\n2026-09-27,Betty Reyes,117,100.00,General,Cash,,,,267 Elm St,Yourtown,ST,12345,betty.reyes@example.com\n2026-09-27,Carol & Kenneth Brooks,125,20.00,General,Check,7143,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-09-27,Donna Young,123,50.00,General,Check,1413,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-09-27,James & Barbara Anderson,,40.00,General,Check,3149,,,131 Elm St,Yourtown,ST,12345,\n2026-09-27,Joseph & Betty Keller,110,75.00,General,Check,4965,,,12 Park Pl,Yourtown,ST,12345,\n2026-09-27,Joshua & Mary Holland,,20.00,General,Check,9551,,,442 Oak St,Yourtown,ST,12345,\n2026-09-27,Linda & Thomas Foster,105,150.00,General,Check,8470,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-09-27,Lisa & Mark Parker,,40.00,General,Check,2242,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-09-27,Matthew Sullivan,,40.00,General,Cash,,,,961 Elm St,Yourtown,ST,12345,\n2026-09-27,Melissa Mitchell,,50.00,General,Check,6014,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-09-27,Nancy Nguyen,113,20.00,General,Check,4402,,,470 Maple Ave,Yourtown,ST,12345,nancy.nguyen@example.com\n2026-09-27,Patricia Dawson,,20.00,General,Check,6156,,,915 Hillside Dr,Yourtown,ST,12345,patricia.dawson@example.com\n2026-09-27,Richard Iverson,108,100.00,General,Check,3521,,,779 Park Pl,Yourtown,ST,12345,\n2026-09-27,Thomas Morgan,,40.00,General,Cash,,,,304 Oak St,Yourtown,ST,12345,\n2026-10-04,Amanda Jordan,131,400.00,General,Online,,,,418 Park Pl,Yourtown,ST,12345,amanda.jordan@example.com\n2026-10-04,Andrew Fleming,128,20.00,General,Check,5818,,,878 Elm St,Yourtown,ST,12345,\n2026-10-04,Anthony & Michelle Underwood,120,75.00,General,Check,6507,,,773 Meadow Ct,Yourtown,ST,12345,\n2026-10-04,Ashley Vasquez,,160.00,General,Online,,,,663 Oak St,Yourtown,ST,12345,ashley.vasquez@example.com\n2026-10-04,Barbara Hughes,107,40.00,General,Cash,,,,570 Church St,Yourtown,ST,12345,barbara.hughes@example.com\n2026-10-04,Carol & Kenneth Brooks,125,20.00,General,Cash,,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-10-04,Daniel Quinn,116,400.00,General,Online,,,,225 Willow Way,Yourtown,ST,12345,\n2026-10-04,Deborah & William Patel,135,40.00,General,Check,4116,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-10-04,Donna Young,123,50.00,General,Cash,,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-10-04,James Russell,,600.00,General,Online,,,,906 Church St,Yourtown,ST,12345,\n2026-10-04,Joseph & Betty Keller,110,75.00,General,Check,4973,,,12 Park Pl,Yourtown,ST,12345,\n2026-10-04,Joseph & Betty Keller,110,250.00,Missions,Online,,,,12 Park Pl,Yourtown,ST,12345,\n2026-10-04,Karen Lopez,111,300.00,General,Online,,,,92 Oak St,Yourtown,ST,12345,karen.lopez@example.com\n2026-10-04,Kenneth Lambert,132,100.00,General,Cash,,,,577 Church St,Yourtown,ST,12345,\n2026-10-04,Lisa & Mark Parker,,40.00,General,Cash,,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-10-04,Mary Baker,101,200.00,General,Online,,,,524 Meadow Ct,Yourtown,ST,12345,mary.baker@example.com\n2026-10-04,Melissa Mitchell,,50.00,General,Check,8658,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-10-04,Michelle Daniels,,60.00,General,Cash,,,,326 Maple Ave,Yourtown,ST,12345,michelle.daniels@example.com\n2026-10-04,Nancy Nguyen,113,20.00,General,Check,9895,,,470 Maple Ave,Yourtown,ST,12345,nancy.nguyen@example.com\n2026-10-04,Patricia Dawson,,20.00,General,Cash,,,,915 Hillside Dr,Yourtown,ST,12345,patricia.dawson@example.com\n2026-10-04,Paul Coleman,126,200.00,General,Online,,,,154 Park Pl,Yourtown,ST,12345,\n2026-10-04,Richard Iverson,108,100.00,General,Cash,,,,779 Park Pl,Yourtown,ST,12345,\n2026-10-04,William Garcia,,160.00,General,Online,,,,440 Park Pl,Yourtown,ST,12345,\n2026-10-11,Andrew Fleming,128,20.00,General,Check,6262,,,878 Elm St,Yourtown,ST,12345,\n2026-10-11,Anthony & Michelle Underwood,120,75.00,General,Check,7350,,,773 Meadow Ct,Yourtown,ST,12345,\n2026-10-11,Carol & Kenneth Brooks,125,20.00,General,Cash,,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-10-11,David Ellis,104,,General,In-kind,,Laptop computer for church office,,926 Park Pl,Yourtown,ST,12345,\n2026-10-11,Deborah & William Patel,135,40.00,General,Check,9848,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-10-11,Donna Young,123,50.00,General,Cash,,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-10-11,Joseph & Betty Keller,110,75.00,General,Cash,,,,12 Park Pl,Yourtown,ST,12345,\n2026-10-11,Kenneth Lambert,132,60.00,General,Cash,,,,577 Church St,Yourtown,ST,12345,\n2026-10-11,Linda & Thomas Foster,105,150.00,General,Check,2439,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-10-11,Lisa & Mark Parker,,40.00,General,Cash,,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-10-11,Mark Walsh,122,60.00,General,Cash,,,,750 Elm St,Yourtown,ST,12345,\n2026-10-11,Matthew Sullivan,,40.00,General,Check,5769,,,961 Elm St,Yourtown,ST,12345,\n2026-10-11,Melissa Mitchell,,50.00,General,Check,2493,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-10-11,Nancy Nguyen,113,20.00,General,Check,5319,,,470 Maple Ave,Yourtown,ST,12345,nancy.nguyen@example.com\n2026-10-11,Patricia Dawson,,20.00,General,Check,1622,,,915 Hillside Dr,Yourtown,ST,12345,patricia.dawson@example.com\n2026-10-11,Richard Iverson,108,100.00,General,Cash,,,,779 Park Pl,Yourtown,ST,12345,\n2026-10-18,Andrew Fleming,128,20.00,General,Cash,,,,878 Elm St,Yourtown,ST,12345,\n2026-10-18,Betty Reyes,117,20.00,General,Cash,,,,267 Elm St,Yourtown,ST,12345,betty.reyes@example.com\n2026-10-18,Carol & Kenneth Brooks,125,20.00,General,Check,4540,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-10-18,Deborah & William Patel,135,40.00,General,Check,4174,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-10-18,Donna Young,123,50.00,General,Check,7260,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-10-18,James & Barbara Anderson,,40.00,General,Check,7844,,,131 Elm St,Yourtown,ST,12345,\n2026-10-18,Joshua & Mary Holland,,20.00,General,Check,6373,,,442 Oak St,Yourtown,ST,12345,\n2026-10-18,Linda & Thomas Foster,105,150.00,General,Check,5346,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-10-18,Lisa & Mark Parker,,40.00,General,Check,6091,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-10-18,Mark Walsh,122,40.00,General,Cash,,,,750 Elm St,Yourtown,ST,12345,\n2026-10-18,Matthew Sullivan,,40.00,General,Check,4301,,,961 Elm St,Yourtown,ST,12345,\n2026-10-18,Melissa Mitchell,,50.00,General,Check,7067,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-10-18,Nancy Nguyen,113,20.00,General,Check,4974,,,470 Maple Ave,Yourtown,ST,12345,nancy.nguyen@example.com\n2026-10-18,Patricia Dawson,,20.00,General,Cash,,,,915 Hillside Dr,Yourtown,ST,12345,patricia.dawson@example.com\n2026-10-25,Andrew Fleming,128,20.00,General,Check,8987,,,878 Elm St,Yourtown,ST,12345,\n2026-10-25,Anthony & Michelle Underwood,120,75.00,General,Cash,,,,773 Meadow Ct,Yourtown,ST,12345,\n2026-10-25,Carol & Kenneth Brooks,125,20.00,General,Cash,,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-10-25,Deborah & William Patel,135,40.00,General,Check,4123,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-10-25,Donna Young,123,50.00,General,Cash,,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-10-25,James & Barbara Anderson,,40.00,General,Check,6013,,,131 Elm St,Yourtown,ST,12345,\n2026-10-25,Joseph & Betty Keller,110,75.00,General,Check,9011,,,12 Park Pl,Yourtown,ST,12345,\n2026-10-25,Joshua & Mary Holland,,20.00,General,Check,6294,,,442 Oak St,Yourtown,ST,12345,\n2026-10-25,Linda & Thomas Foster,105,150.00,General,Check,3758,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-10-25,Lisa & Mark Parker,,40.00,General,Cash,,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-10-25,Mark Walsh,122,20.00,General,Cash,,,,750 Elm St,Yourtown,ST,12345,\n2026-10-25,Matthew Sullivan,,40.00,General,Cash,,,,961 Elm St,Yourtown,ST,12345,\n2026-10-25,Melissa Mitchell,,50.00,General,Cash,,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-10-25,Nancy Nguyen,113,20.00,General,Check,1613,,,470 Maple Ave,Yourtown,ST,12345,nancy.nguyen@example.com\n2026-10-25,Patricia Dawson,,20.00,General,Check,9527,,,915 Hillside Dr,Yourtown,ST,12345,patricia.dawson@example.com\n2026-10-25,Richard Iverson,108,100.00,General,Cash,,,,779 Park Pl,Yourtown,ST,12345,\n2026-11-01,Amanda Jordan,131,400.00,General,Online,,,,418 Park Pl,Yourtown,ST,12345,amanda.jordan@example.com\n2026-11-01,Andrew Fleming,128,20.00,General,Check,5861,,,878 Elm St,Yourtown,ST,12345,\n2026-11-01,Anthony & Michelle Underwood,120,75.00,General,Check,2960,,,773 Meadow Ct,Yourtown,ST,12345,\n2026-11-01,Ashley Vasquez,,160.00,General,Online,,,,663 Oak St,Yourtown,ST,12345,ashley.vasquez@example.com\n2026-11-01,Betty Reyes,117,100.00,General,Cash,,,,267 Elm St,Yourtown,ST,12345,betty.reyes@example.com\n2026-11-01,Daniel Quinn,116,400.00,General,Online,,,,225 Willow Way,Yourtown,ST,12345,\n2026-11-01,Deborah & William Patel,135,40.00,General,Check,4467,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-11-01,Donna Young,123,50.00,General,Cash,,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-11-01,James & Barbara Anderson,,40.00,General,Check,3433,,,131 Elm St,Yourtown,ST,12345,\n2026-11-01,James Russell,,600.00,General,Online,,,,906 Church St,Yourtown,ST,12345,\n2026-11-01,Joseph & Betty Keller,110,75.00,General,Check,8184,,,12 Park Pl,Yourtown,ST,12345,\n2026-11-01,Karen Lopez,111,300.00,General,Online,,,,92 Oak St,Yourtown,ST,12345,karen.lopez@example.com\n2026-11-01,Kenneth Lambert,132,40.00,General,Cash,,,,577 Church St,Yourtown,ST,12345,\n2026-11-01,Linda & Thomas Foster,105,150.00,General,Cash,,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-11-01,Lisa & Mark Parker,,40.00,General,Cash,,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-11-01,Mary Baker,101,200.00,General,Online,,,,524 Meadow Ct,Yourtown,ST,12345,mary.baker@example.com\n2026-11-01,Matthew Sullivan,,40.00,General,Check,4310,,,961 Elm St,Yourtown,ST,12345,\n2026-11-01,Michelle Daniels,,60.00,General,Cash,,,,326 Maple Ave,Yourtown,ST,12345,michelle.daniels@example.com\n2026-11-01,Nancy Nguyen,113,20.00,General,Check,5920,,,470 Maple Ave,Yourtown,ST,12345,nancy.nguyen@example.com\n2026-11-01,Patricia Dawson,,20.00,General,Check,1921,,,915 Hillside Dr,Yourtown,ST,12345,patricia.dawson@example.com\n2026-11-01,Paul Coleman,126,200.00,General,Online,,,,154 Park Pl,Yourtown,ST,12345,\n2026-11-01,Richard Iverson,108,100.00,General,Cash,,,,779 Park Pl,Yourtown,ST,12345,\n2026-11-01,William Garcia,,160.00,General,Online,,,,440 Park Pl,Yourtown,ST,12345,\n2026-11-03,Melissa Mitchell,,100.00,Youth Camp,Online,,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-11-08,Andrew Fleming,128,20.00,General,Check,1566,,,878 Elm St,Yourtown,ST,12345,\n2026-11-08,Anthony & Michelle Underwood,120,75.00,General,Check,2952,,,773 Meadow Ct,Yourtown,ST,12345,\n2026-11-08,Barbara Hughes,107,100.00,General,Cash,,,,570 Church St,Yourtown,ST,12345,barbara.hughes@example.com\n2026-11-08,Betty Reyes,117,100.00,General,Cash,,,,267 Elm St,Yourtown,ST,12345,betty.reyes@example.com\n2026-11-08,Carol & Kenneth Brooks,125,20.00,General,Check,9010,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-11-08,Deborah & William Patel,135,40.00,General,Check,8334,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-11-08,Donna Young,123,50.00,General,Cash,,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-11-08,James & Barbara Anderson,,40.00,General,Check,7160,,,131 Elm St,Yourtown,ST,12345,\n2026-11-08,Joseph & Betty Keller,110,75.00,General,Check,8803,,,12 Park Pl,Yourtown,ST,12345,\n2026-11-08,Joshua & Mary Holland,,20.00,General,Cash,,,,442 Oak St,Yourtown,ST,12345,\n2026-11-08,Linda & Thomas Foster,105,150.00,General,Check,9080,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-11-08,Lisa & Mark Parker,,40.00,General,Check,5124,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-11-08,Matthew Sullivan,,40.00,General,Check,2536,,,961 Elm St,Yourtown,ST,12345,\n2026-11-08,Melissa Mitchell,,50.00,General,Check,4708,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-11-08,Nancy Nguyen,113,20.00,General,Check,3048,,,470 Maple Ave,Yourtown,ST,12345,nancy.nguyen@example.com\n2026-11-08,Patricia Dawson,,20.00,General,Check,4978,,,915 Hillside Dr,Yourtown,ST,12345,patricia.dawson@example.com\n2026-11-08,Richard Iverson,108,100.00,General,Cash,,,,779 Park Pl,Yourtown,ST,12345,\n2026-11-08,Robert Carter,102,40.00,General,Cash,,,,672 Oak St,Yourtown,ST,12345,\n2026-11-08,Thomas Morgan,,20.00,General,Cash,,,,304 Oak St,Yourtown,ST,12345,\n2026-11-15,Andrew Fleming,128,20.00,General,Cash,,,,878 Elm St,Yourtown,ST,12345,\n2026-11-15,Anthony & Michelle Underwood,120,75.00,General,Cash,,,,773 Meadow Ct,Yourtown,ST,12345,\n2026-11-15,Carol & Kenneth Brooks,125,20.00,General,Cash,,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-11-15,Deborah & William Patel,135,40.00,General,Check,9364,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-11-15,Donna Young,123,50.00,General,Check,3001,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-11-15,James & Barbara Anderson,,40.00,General,Check,7379,,,131 Elm St,Yourtown,ST,12345,\n2026-11-15,Joseph & Betty Keller,110,75.00,General,Check,9682,,,12 Park Pl,Yourtown,ST,12345,\n2026-11-15,Joshua & Mary Holland,,20.00,General,Check,4512,,,442 Oak St,Yourtown,ST,12345,\n2026-11-15,Linda & Thomas Foster,105,150.00,General,Check,4219,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-11-15,Lisa & Mark Parker,,40.00,General,Check,7773,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-11-15,Matthew Sullivan,,40.00,General,Cash,,,,961 Elm St,Yourtown,ST,12345,\n2026-11-15,Melissa Mitchell,,50.00,General,Check,5433,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-11-15,Nancy Nguyen,113,20.00,General,Check,9141,,,470 Maple Ave,Yourtown,ST,12345,nancy.nguyen@example.com\n2026-11-15,Patricia Dawson,,20.00,General,Check,9333,,,915 Hillside Dr,Yourtown,ST,12345,patricia.dawson@example.com\n2026-11-15,Richard Iverson,108,100.00,General,Check,6316,,,779 Park Pl,Yourtown,ST,12345,\n2026-11-15,Robert Carter,102,60.00,General,Cash,,,,672 Oak St,Yourtown,ST,12345,\n2026-11-15,Thomas Morgan,,20.00,General,Cash,,,,304 Oak St,Yourtown,ST,12345,\n2026-11-16,Michelle Daniels,,50.00,Missions,Online,,,,326 Maple Ave,Yourtown,ST,12345,michelle.daniels@example.com\n2026-11-22,Andrew Fleming,128,20.00,General,Check,2158,,,878 Elm St,Yourtown,ST,12345,\n2026-11-22,Carol & Kenneth Brooks,125,20.00,General,Check,1755,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-11-22,Deborah & William Patel,135,40.00,General,Check,9548,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-11-22,Donna Young,123,50.00,General,Check,9781,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-11-22,Joseph & Betty Keller,110,75.00,General,Check,7303,,,12 Park Pl,Yourtown,ST,12345,\n2026-11-22,Joshua & Mary Holland,,20.00,General,Cash,,,,442 Oak St,Yourtown,ST,12345,\n2026-11-22,Kenneth Lambert,132,60.00,General,Cash,,,,577 Church St,Yourtown,ST,12345,\n2026-11-22,Linda & Thomas Foster,105,150.00,General,Check,6710,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-11-22,Lisa & Mark Parker,,40.00,General,Check,4406,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-11-22,Melissa Mitchell,,50.00,General,Check,5845,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-11-22,Nancy Nguyen,113,20.00,General,Cash,,,,470 Maple Ave,Yourtown,ST,12345,nancy.nguyen@example.com\n2026-11-22,Richard Iverson,108,100.00,General,Cash,,,,779 Park Pl,Yourtown,ST,12345,\n2026-11-29,Andrew Fleming,128,20.00,General,Check,5701,,,878 Elm St,Yourtown,ST,12345,\n2026-11-29,Anthony & Michelle Underwood,120,75.00,General,Check,6203,,,773 Meadow Ct,Yourtown,ST,12345,\n2026-11-29,Betty Reyes,117,60.00,General,Cash,,,,267 Elm St,Yourtown,ST,12345,betty.reyes@example.com\n2026-11-29,Carol & Kenneth Brooks,125,20.00,General,Check,6891,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-11-29,Deborah & William Patel,135,40.00,General,Check,6373,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-11-29,Donna Young,123,50.00,General,Check,4822,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-11-29,James & Barbara Anderson,,40.00,General,Check,6790,,,131 Elm St,Yourtown,ST,12345,\n2026-11-29,Joseph & Betty Keller,110,75.00,General,Cash,,,,12 Park Pl,Yourtown,ST,12345,\n2026-11-29,Joshua & Mary Holland,,20.00,General,Check,4546,,,442 Oak St,Yourtown,ST,12345,\n2026-11-29,Linda & Thomas Foster,105,150.00,General,Check,7712,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-11-29,Lisa & Mark Parker,,40.00,General,Cash,,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-11-29,Matthew Sullivan,,40.00,General,Cash,,,,961 Elm St,Yourtown,ST,12345,\n2026-11-29,Melissa Mitchell,,50.00,General,Check,7813,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-11-29,Michelle Daniels,,40.00,General,Cash,,,,326 Maple Ave,Yourtown,ST,12345,michelle.daniels@example.com\n2026-11-29,Nancy Nguyen,113,20.00,General,Check,9418,,,470 Maple Ave,Yourtown,ST,12345,nancy.nguyen@example.com\n2026-11-29,Richard Iverson,108,100.00,General,Check,1953,,,779 Park Pl,Yourtown,ST,12345,\n2026-11-29,Thomas Morgan,,40.00,General,Cash,,,,304 Oak St,Yourtown,ST,12345,\n2026-12-06,Amanda Jordan,131,400.00,General,Online,,,,418 Park Pl,Yourtown,ST,12345,amanda.jordan@example.com\n2026-12-06,Andrew Fleming,128,20.00,General,Cash,,,,878 Elm St,Yourtown,ST,12345,\n2026-12-06,Ashley Vasquez,,160.00,General,Online,,,,663 Oak St,Yourtown,ST,12345,ashley.vasquez@example.com\n2026-12-06,Barbara Hughes,107,60.00,General,Cash,,,,570 Church St,Yourtown,ST,12345,barbara.hughes@example.com\n2026-12-06,Carol & Kenneth Brooks,125,20.00,General,Check,5688,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-12-06,Daniel Quinn,116,400.00,General,Online,,,,225 Willow Way,Yourtown,ST,12345,\n2026-12-06,Deborah & William Patel,135,40.00,General,Check,4567,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-12-06,Donna Young,123,50.00,General,Cash,,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-12-06,James Russell,,600.00,General,Online,,,,906 Church St,Yourtown,ST,12345,\n2026-12-06,Joseph & Betty Keller,110,75.00,General,Check,5827,,,12 Park Pl,Yourtown,ST,12345,\n2026-12-06,Joshua & Mary Holland,,20.00,General,Check,1376,,,442 Oak St,Yourtown,ST,12345,\n2026-12-06,Karen Lopez,111,300.00,General,Online,,,,92 Oak St,Yourtown,ST,12345,karen.lopez@example.com\n2026-12-06,Kenneth Lambert,132,60.00,General,Cash,,,,577 Church St,Yourtown,ST,12345,\n2026-12-06,Lisa & Mark Parker,,40.00,General,Check,6862,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-12-06,Mary Baker,101,200.00,General,Online,,,,524 Meadow Ct,Yourtown,ST,12345,mary.baker@example.com\n2026-12-06,Matthew Sullivan,,40.00,General,Check,1700,,,961 Elm St,Yourtown,ST,12345,\n2026-12-06,Melissa Mitchell,,50.00,General,Cash,,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-12-06,Nancy Nguyen,113,20.00,General,Check,7783,,,470 Maple Ave,Yourtown,ST,12345,nancy.nguyen@example.com\n2026-12-06,Paul Coleman,126,200.00,General,Online,,,,154 Park Pl,Yourtown,ST,12345,\n2026-12-06,Richard Iverson,108,100.00,General,Cash,,,,779 Park Pl,Yourtown,ST,12345,\n2026-12-06,William Garcia,,160.00,General,Online,,,,440 Park Pl,Yourtown,ST,12345,\n2026-12-13,Andrew Fleming,128,20.00,General,Check,9735,,,878 Elm St,Yourtown,ST,12345,\n2026-12-13,Anthony & Michelle Underwood,120,75.00,General,Cash,,,,773 Meadow Ct,Yourtown,ST,12345,\n2026-12-13,Deborah & William Patel,135,40.00,General,Cash,,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-12-13,Donna Young,123,50.00,General,Check,7293,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-12-13,Joseph & Betty Keller,110,75.00,General,Cash,,,,12 Park Pl,Yourtown,ST,12345,\n2026-12-13,Joshua & Mary Holland,,20.00,General,Cash,,,,442 Oak St,Yourtown,ST,12345,\n2026-12-13,Linda & Thomas Foster,105,150.00,General,Check,3529,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-12-13,Lisa & Mark Parker,,40.00,General,Check,5349,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-12-13,Mary Stewart,137,20.00,General,Cash,,,,417 Meadow Ct,Yourtown,ST,12345,mary.stewart@example.com\n2026-12-13,Matthew Sullivan,,40.00,General,Cash,,,,961 Elm St,Yourtown,ST,12345,\n2026-12-13,Melissa Mitchell,,50.00,General,Check,3000,,,898 Oak St,Yourtown,ST,12345,melissa.mitchell@example.com\n2026-12-13,Michelle Daniels,,40.00,General,Cash,,,,326 Maple Ave,Yourtown,ST,12345,michelle.daniels@example.com\n2026-12-13,Nancy Nguyen,113,20.00,General,Cash,,,,470 Maple Ave,Yourtown,ST,12345,nancy.nguyen@example.com\n2026-12-13,Patricia Dawson,,20.00,General,Check,4809,,,915 Hillside Dr,Yourtown,ST,12345,patricia.dawson@example.com\n2026-12-20,Andrew Fleming,128,20.00,General,Cash,,,,878 Elm St,Yourtown,ST,12345,\n2026-12-20,Anthony & Michelle Underwood,120,75.00,General,Cash,,,,773 Meadow Ct,Yourtown,ST,12345,\n2026-12-20,Barbara Hughes,107,40.00,General,Cash,,,,570 Church St,Yourtown,ST,12345,barbara.hughes@example.com\n2026-12-20,Carol & Kenneth Brooks,125,20.00,General,Check,5700,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-12-20,Deborah & William Patel,135,40.00,General,Check,3381,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-12-20,Donna Young,123,50.00,General,Cash,,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-12-20,James & Barbara Anderson,,40.00,General,Check,6370,,,131 Elm St,Yourtown,ST,12345,\n2026-12-20,Joseph & Betty Keller,110,75.00,General,Check,1430,,,12 Park Pl,Yourtown,ST,12345,\n2026-12-20,Joshua & Mary Holland,,20.00,General,Check,7320,,,442 Oak St,Yourtown,ST,12345,\n2026-12-20,Kenneth Lambert,132,40.00,General,Cash,,,,577 Church St,Yourtown,ST,12345,\n2026-12-20,Linda & Thomas Foster,105,150.00,General,Cash,,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-12-20,Lisa & Mark Parker,,40.00,General,Cash,,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-12-20,Matthew Sullivan,,40.00,General,Check,9005,,,961 Elm St,Yourtown,ST,12345,\n2026-12-20,Michelle Daniels,,100.00,General,Cash,,,,326 Maple Ave,Yourtown,ST,12345,michelle.daniels@example.com\n2026-12-20,Nancy Nguyen,113,20.00,General,Cash,,,,470 Maple Ave,Yourtown,ST,12345,nancy.nguyen@example.com\n2026-12-20,Patricia Dawson,,20.00,General,Check,6630,,,915 Hillside Dr,Yourtown,ST,12345,patricia.dawson@example.com\n2026-12-20,Richard Iverson,108,100.00,General,Check,6386,,,779 Park Pl,Yourtown,ST,12345,\n2026-12-24,Charles Owens,114,225.00,Christmas Offering,Check,9290,,,844 Church St,Yourtown,ST,12345,\n2026-12-24,David Ellis,104,150.00,Christmas Offering,Check,9991,,,926 Park Pl,Yourtown,ST,12345,\n2026-12-24,Emily Grant,129,120.00,Christmas Offering,Check,6299,,,382 Church St,Yourtown,ST,12345,emily.grant@example.com\n2026-12-24,Kevin Norris,134,60.00,Christmas Offering,Check,6471,,,445 Meadow Ct,Yourtown,ST,12345,\n2026-12-24,Sandra Turner,119,75.00,Christmas Offering,Check,5161,,,834 Willow Way,Yourtown,ST,12345,sandra.turner@example.com\n2026-12-24,Steven Zimmerman,,450.00,Christmas Offering,Check,8664,,,560 Lakeview Rd,Yourtown,ST,12345,\n2026-12-24,Susan Jensen,,450.00,Christmas Offering,Check,4950,,,461 Hillside Dr,Yourtown,ST,12345,susan.jensen@example.com\n2026-12-27,Andrew Fleming,128,20.00,General,Check,1458,,,878 Elm St,Yourtown,ST,12345,\n2026-12-27,Anthony & Michelle Underwood,120,75.00,General,Check,5485,,,773 Meadow Ct,Yourtown,ST,12345,\n2026-12-27,Carol & Kenneth Brooks,125,20.00,General,Check,3299,,,304 Church St,Yourtown,ST,12345,carol.brooks@example.com\n2026-12-27,Deborah & William Patel,135,40.00,General,Cash,,,,831 Park Pl,Yourtown,ST,12345,deborah.patel@example.com\n2026-12-27,Donna Young,123,50.00,General,Check,8710,,,101 Meadow Ct,Yourtown,ST,12345,donna.young@example.com\n2026-12-27,James & Barbara Anderson,,40.00,General,Check,6341,,,131 Elm St,Yourtown,ST,12345,\n2026-12-27,Joseph & Betty Keller,110,75.00,General,Cash,,,,12 Park Pl,Yourtown,ST,12345,\n2026-12-27,Joshua & Mary Holland,,20.00,General,Cash,,,,442 Oak St,Yourtown,ST,12345,\n2026-12-27,Linda & Thomas Foster,105,150.00,General,Check,8066,,,646 Meadow Ct,Yourtown,ST,12345,linda.foster@example.com\n2026-12-27,Lisa & Mark Parker,,40.00,General,Check,6531,,,705 Elm St,Yourtown,ST,12345,lisa.parker@example.com\n2026-12-27,Mary Stewart,137,60.00,General,Cash,,,,417 Meadow Ct,Yourtown,ST,12345,mary.stewart@example.com\n2026-12-27,Matthew Sullivan,,40.00,General,Check,6607,,,961 Elm St,Yourtown,ST,12345,\n2026-12-27,Richard Iverson,108,100.00,General,Check,9245,,,779 Park Pl,Yourtown,ST,12345,\n"};</script>
+<script>(function () {
+  'use strict';
+  const G = window.GSM, C = window.GSM_CONFIG;
+  if (!C) throw new Error("Giving Statement Maker: configuration missing");
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem('gsm.' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem('gsm.' + k, JSON.stringify(v)); } catch (e) { /* storage full or blocked: settings just aren't remembered */ } },
+  };
+  const S = { rows: null, xlsx: null, map: {}, year: null, book: null, donors: [], who: 0, page: 0, addrBook: null,
+    cfg: Object.assign({}, G.DEFAULTS, { orgType: 'church', showFundTotals: true }, store.get('cfg', {})),
+    aliases: store.get('aliases', {}), notDup: store.get('notDup', {}), logo: store.get('logo', null), sig: store.get('sig', null) };
+  if (!S.cfg.closing) S.cfg.closing = G.CLOSING[S.cfg.orgType] || G.CLOSING.church;
+  const imgEls = {};
+
+  /* ---------- loading ---------- */
+  function msg(el, text, bad) { el.textContent = text; el.classList.remove('hidden'); el.classList.toggle('bad', !!bad); }
+  function headerIndex(rows) {
+    for (let i = 0; i < Math.min(rows.length, 12); i++) {
+      const m = G.detectColumns(rows[i]); const score = ['name', 'first', 'last', 'amount', 'date', 'id'].filter((k) => m[k] != null).length;
+      if (score >= 2) return i;
+    }
+    return 0;
+  }
+  async function readAny(file) {
+    const buf = new Uint8Array(await file.arrayBuffer());
+    if (buf[0] === 0x50 && buf[1] === 0x4b) return { xlsx: await G.readXlsx(buf) };
+    if (/\.xls$/i.test(file.name)) throw new Error('Old .xls files cannot be read. In Excel use File › Save As › Excel Workbook (.xlsx) or CSV.');
+    let text = new TextDecoder('utf-8').decode(buf);
+    if (text.includes('\ufffd')) text = new TextDecoder('windows-1252').decode(buf);
+    return { rows: G.parseDelimited(text) };
+  }
+  async function bestSheet(x) {
+    let best = 0, bestScore = -1;
+    for (let i = 0; i < x.sheets.length; i++) {
+      const r = await x.rows(x.sheets[i]); if (!r.length) continue;
+      const m = G.detectColumns(r[headerIndex(r)]); const sc = ['name', 'first', 'last', 'amount', 'date'].filter((k) => m[k] != null).length * 1000 + Math.min(r.length, 999);
+      if (sc > bestScore) { bestScore = sc; best = i; }
+    }
+    return best;
+  }
+  async function loadFile(file) {
+    try {
+      const r = await readAny(file);
+      if (r.xlsx) {
+        S.xlsx = r.xlsx; const sel = $('sheet'); sel.innerHTML = r.xlsx.sheets.map((s, i) => `<option value="${i}">${esc(s.name)}</option>`).join('');
+        const i = await bestSheet(r.xlsx); sel.value = i; $('sheetPick').classList.toggle('hidden', r.xlsx.sheets.length < 2);
+        await useSheet(i, file.name);
+      } else { S.xlsx = null; $('sheetPick').classList.add('hidden'); setRows(r.rows, file.name); }
+    } catch (e) { msg($('loadMsg'), e.message || String(e), true); }
+  }
+  async function useSheet(i, label) { const sh = S.xlsx.sheets[i]; setRows(await S.xlsx.rows(sh), (label ? label + ' · ' : '') + 'sheet "' + sh.name + '"'); }
+  function setRows(rows, label) {
+    if (!rows || rows.length < 2) { msg($('loadMsg'), 'That file has no gift rows we could read. It needs a header row and at least one gift.', true); return; }
+    const h = headerIndex(rows); S.rows = rows.slice(h); S.map = G.detectColumns(S.rows[0]); S.year = null;
+    msg($('loadMsg'), 'Read ' + (S.rows.length - 1) + ' rows from ' + label + '.');
+    ['step2', 'step3', 'step4'].forEach((s) => $(s).classList.remove('hidden'));
+    renderMap(); recompute();
+    if (!/step\d/.test(location.hash)) $('step2').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* ---------- step 2 ---------- */
+  function renderMap() {
+    const head = S.rows[0];
+    $('map').innerHTML = G.FIELDS.map((f) => {
+      const req = f.id === 'name' || f.id === 'amount' || f.id === 'date';
+      const opts = ['<option value="">(not in my file)</option>'].concat(head.map((h, i) => `<option value="${i}" ${S.map[f.id] === i ? 'selected' : ''}>${esc(G.clean(h) || 'Column ' + (i + 1))}</option>`));
+      return `<label class="${req ? 'req' : ''}">${esc(f.label)}${req ? ' *' : ''}<select data-f="${f.id}">${opts.join('')}</select></label>`;
+    }).join('');
+    $('map').querySelectorAll('select').forEach((s) => s.addEventListener('change', () => { const v = s.value; if (v === '') delete S.map[s.dataset.f]; else S.map[s.dataset.f] = +v; recompute(); }));
+  }
+  function recompute() {
+    const hasName = S.map.name != null || S.map.first != null || S.map.last != null || S.map.id != null;
+    S.book = G.buildBook(S.rows, S.map, { year: S.year, aliases: S.aliases, addressBook: S.addrBook });
+    S.year = S.book.year;
+    const yrs = [...new Set([S.book.year, ...S.book.years])].sort((a, b) => b - a);
+    $('year').innerHTML = yrs.map((y) => `<option ${y === S.book.year ? 'selected' : ''}>${y}</option>`).join('');
+    renderChecks(hasName);
+    S.donors = G.selectDonors(S.book, S.cfg);
+    if (S.who >= S.donors.length) S.who = 0;
+    renderWho(); preview(); dlSummary();
+  }
+  function renderChecks(hasName) {
+    const b = S.book, M = G.money, out = [];
+    if (!hasName || S.map.amount == null) {
+      out.push(`<div class="check bad"><h3>Which columns hold the donor and the amount?</h3>Pick them above. ${S.map.amount == null ? 'Amount is not matched yet. ' : ''}${!hasName ? 'Donor name is not matched yet.' : ''}</div>`);
+      $('checks').innerHTML = out.join(''); return;
+    }
+    if (S.map.date == null) out.push('<div class="check warn"><h3>No date column</h3>Without dates every row is counted in the selected year. Pick the date column above if your file has one.</div>');
+    out.push(`<div class="check good"><h3>${b.donors.length} donors · ${b.giftCount} gifts in ${b.year} · ${M(b.includedCents)}</h3>
+      <table class="recon"><tr><td>All amounts in the file</td><td>${M(b.inputCents)}</td></tr>
+      <tr><td>On ${b.year} statements</td><td>${M(b.includedCents)}</td></tr>
+      ${b.otherYear.count ? `<tr><td>Dated in other years (${b.otherYear.count} row${b.otherYear.count > 1 ? 's' : ''}, left off)</td><td>${M(b.otherYear.cents)}</td></tr>` : ''}
+      ${b.problems.length ? `<tr><td>Rows we could not use (${b.problems.length}, listed below)</td><td>${M(b.skippedCents)}</td></tr>` : ''}
+      <tr class="sum"><td>${b.inputCents === b.includedCents + b.otherYear.cents + b.skippedCents ? '✓ Every dollar is accounted for' : 'Check'}</td><td>${M(b.includedCents + b.otherYear.cents + b.skippedCents)}</td></tr></table>
+      <div class="small">Compare the ${b.year} figure with your deposit records before you print.</div></div>`);
+    if (b.problems.length) out.push(`<div class="check bad"><h3>${b.problems.length} row${b.problems.length > 1 ? 's' : ''} left off. Fix them in your spreadsheet, then open it again</h3><ul>${b.problems.slice(0, 200).map((p) => `<li>Row ${p.row}${p.name ? ' (' + esc(p.name) + ')' : ''}: ${esc(p.why)}${Number.isFinite(p.amount) && p.amount ? ', ' + M(p.amount) : ''}</li>`).join('')}</ul></div>`);
+    const dups = b.duplicates.filter((p) => !S.notDup[p.a.key + '|' + p.b.key]);
+    if (dups.length) out.push(`<div class="check warn"><h3>Possibly the same donor? ${dups.length} pair${dups.length > 1 ? 's' : ''}</h3><ul>${dups.map((p, i) => `<li><b>${esc(p.a.name)}</b> (${M(p.a.total)}) and <b>${esc(p.b.name)}</b> (${M(p.b.total)}), ${esc(p.why)}. <button class="link" data-merge="${i}">Same person: combine</button> <button class="link" data-keep="${i}">Different people</button></li>`).join('')}</ul></div>`);
+    if (b.merged.length) out.push(`<div class="check info"><h3>Spellings we combined automatically</h3><ul>${b.merged.slice(0, 100).map((m) => `<li>${m.spellings.map(esc).join(' · ')}</li>`).join('')}</ul></div>`);
+    if (Object.keys(S.aliases).length) out.push(`<div class="check info">You combined ${Object.keys(S.aliases).length} pair(s) of names. <button class="link" id="undoMerge">Undo combining</button></div>`);
+    const noAddr = b.donors.filter((d) => !d.hasAddress);
+    if (noAddr.length) out.push(`<div class="check warn"><h3>${noAddr.length} donor${noAddr.length > 1 ? 's have' : ' has'} no mailing address</h3>They still get a statement. Add an address on any one of their rows, or use a separate address list (below), or email them their PDF.<ul>${noAddr.slice(0, 100).map((d) => `<li>${esc(d.name)}</li>`).join('')}</ul></div>`);
+    const nc = b.donors.reduce((s, d) => s + d.gifts.filter((g) => g.noncash).length, 0);
+    if (nc) out.push(`<div class="check info">${nc} non-cash gift${nc > 1 ? 's are' : ' is'} listed by description with no dollar value, as IRS guidance expects.</div>`);
+    $('checks').innerHTML = out.join('');
+    $('checks').querySelectorAll('[data-merge]').forEach((btn) => btn.addEventListener('click', () => {
+      const p = dups[+btn.dataset.merge]; const [keep, drop] = p.a.gifts.length >= p.b.gifts.length ? [p.a, p.b] : [p.b, p.a];
+      S.aliases[drop.key] = keep.key; store.set('aliases', S.aliases); recompute();
+    }));
+    $('checks').querySelectorAll('[data-keep]').forEach((btn) => btn.addEventListener('click', () => { const p = dups[+btn.dataset.keep]; S.notDup[p.a.key + '|' + p.b.key] = 1; store.set('notDup', S.notDup); recompute(); }));
+    const u = $('undoMerge'); if (u) u.addEventListener('click', () => { S.aliases = {}; store.set('aliases', S.aliases); recompute(); });
+  }
+
+  /* ---------- step 3 ---------- */
+  const form = $('settings');
+  function fillForm() {
+    for (const el of form.elements) {
+      if (!el.name) continue; const v = S.cfg[el.name];
+      if (el.type === 'radio') el.checked = v === el.value; else if (el.type === 'checkbox') el.checked = !!v; else el.value = v == null ? '' : v;
+    }
+    $('logoRemove').classList.toggle('hidden', !S.logo); $('sigRemove').classList.toggle('hidden', !S.sig);
+  }
+  let timer = null;
+  form.addEventListener('input', (e) => {
+    const el = e.target; if (!el.name) return;
+    if (el.name === 'orgType') { const old = G.CLOSING[S.cfg.orgType]; S.cfg.orgType = el.value; if (!S.cfg.closing || S.cfg.closing === old) { S.cfg.closing = G.CLOSING[el.value]; form.elements.closing.value = S.cfg.closing; } }
+    else S.cfg[el.name] = el.type === 'checkbox' ? el.checked : el.value;
+    store.set('cfg', S.cfg);
+    clearTimeout(timer); timer = setTimeout(() => { if (el.name === 'minTotal' || el.name === 'includeZero') { S.donors = G.selectDonors(S.book, S.cfg); renderWho(); dlSummary(); } preview(); }, 120);
+  });
+  function renderWho() {
+    $('who').innerHTML = S.donors.map((d, i) => `<option value="${i}" ${i === S.who ? 'selected' : ''}>${esc(d.name)} · ${G.money(d.total)}</option>`).join('');
+  }
+  function extra(forFile) {
+    const ex = { watermark: !!C.demo };
+    if (S.logo) ex.logo = S.logo; if (S.sig) ex.signature = S.sig;
+    return ex;
+  }
+  function imagesForPdf() {
+    const out = {};
+    for (const [id, im] of [['logo', S.logo], ['sig', S.sig]]) if (im) { const b = atob(im.data.split(',')[1]); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); out[id] = { jpeg: u, pw: im.pw, ph: im.ph }; }
+    return out;
+  }
+  function preview() {
+    const cv = $('canvas'); const ctx = cv.getContext('2d');
+    const k = 2; cv.width = 612 * k; cv.height = 792 * k; ctx.setTransform(k, 0, 0, k, 0, 0); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 612, 792);
+    const d = S.donors[S.who];
+    if (!d) { ctx.fillStyle = '#777'; ctx.font = '16px Arial'; ctx.fillText('No donors to show yet.', 60, 100); $('pageInfo').textContent = ''; return; }
+    const pages = G.layoutStatement(d, S.cfg, S.book, extra());
+    if (S.page >= pages.length) S.page = pages.length - 1;
+    $('pageInfo').textContent = 'Page ' + (S.page + 1) + ' of ' + pages.length + ' · donor ' + (S.who + 1) + ' of ' + S.donors.length;
+    $('pgPrev').classList.toggle('hidden', S.page === 0); $('pgNext').classList.toggle('hidden', S.page >= pages.length - 1);
+    for (const o of pages[S.page]) {
+      if (o.t === 'text') {
+        const g = Math.round(255 * (o.gray || 0)); ctx.fillStyle = `rgb(${g},${g},${g})`;
+        ctx.font = (o.bold ? 'bold ' : '') + o.size + 'px Arial, Helvetica, "Liberation Sans", sans-serif';
+        ctx.textAlign = o.align || 'left'; ctx.textBaseline = 'alphabetic';
+        if (o.rot) { ctx.save(); ctx.translate(o.x, o.y); ctx.rotate((-o.rot * Math.PI) / 180); ctx.fillText(o.s, 0, 0); ctx.restore(); }
+        else ctx.fillText(o.s, o.x, o.y);
+      } else if (o.t === 'line') { const g = Math.round(255 * o.gray); ctx.strokeStyle = `rgb(${g},${g},${g})`; ctx.lineWidth = o.w; ctx.beginPath(); ctx.moveTo(o.x1, o.y1); ctx.lineTo(o.x2, o.y2); ctx.stroke(); }
+      else if (o.t === 'rect') { const g = Math.round(255 * o.gray); ctx.fillStyle = `rgb(${g},${g},${g})`; ctx.fillRect(o.x, o.y, o.w, o.h); }
+      else if (o.t === 'img') { const im = o.id === 'logo' ? S.logo : S.sig; if (!im) continue; let el = imgEls[o.id]; if (!el || el.src !== im.data) { el = imgEls[o.id] = new Image(); el.onload = preview; el.src = im.data; } if (el.complete) ctx.drawImage(el, o.x, o.y, o.w, o.h); }
+    }
+  }
+  function loadImage(file, key) {
+    const r = new FileReader();
+    r.onload = () => {
+      const im = new Image();
+      im.onload = () => {
+        const sc = Math.min(1, 700 / im.width, 300 / im.height); const w = Math.max(1, Math.round(im.width * sc)), h = Math.max(1, Math.round(im.height * sc));
+        const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(im, 0, 0, w, h);
+        S[key] = { data: c.toDataURL('image/jpeg', 0.92), pw: w, ph: h, w, h }; store.set(key, S[key]); fillForm(); preview();
+      };
+      im.onerror = () => alert('That image could not be opened. Try a PNG or JPG.');
+      im.src = r.result;
+    };
+    r.readAsDataURL(file);
+  }
+
+  /* ---------- step 4 ---------- */
+  function dlSummary() {
+    if (!S.book) return; const n = S.donors.length; const tot = S.donors.reduce((s, d) => s + d.total, 0);
+    $('dlSummary').innerHTML = `<b>${n} statement${n === 1 ? '' : 's'}</b> for ${S.book.year}, totaling ${G.money(tot)}.` + (C.demo ? ' <span class="small">Free preview: downloads carry a FREE PREVIEW mark.</span>' : '');
+  }
+  function save(bytes, name, type) {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([bytes], { type })); a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+  }
+  function afterDownload(text) {
+    msg($('dlMsg'), text);
+    if (C.demo) showBuy();
+  }
+  function showBuy() {
+    if (document.querySelector('.modal')) return;
+    const m = document.createElement('div'); m.className = 'modal';
+    m.innerHTML = `<div><h2>Your preview is downloaded</h2><p>It works exactly like the real thing, with a FREE PREVIEW mark on every page.</p><p>The full version prints clean statements, runs offline from a single file on your computer, and keeps your settings for next year. One payment of $${C.price}, no subscription.</p><p class="row"><a class="btn gold" href="${esc(C.buyUrl)}" target="_blank" rel="noopener">Get the full version · $${C.price}</a><button class="btn" id="closeBuy">Keep previewing</button></p></div>`;
+    document.body.appendChild(m); m.addEventListener('click', (e) => { if (e.target === m || e.target.id === 'closeBuy') m.remove(); });
+  }
+  const yr = () => S.book.year;
+  $('dlAll').addEventListener('click', () => {
+    if (!S.donors.length) return msg($('dlMsg'), 'There are no statements to download yet.', true);
+    const ex = extra(); const pages = S.donors.flatMap((d) => G.layoutStatement(d, S.cfg, S.book, ex));
+    save(G.makePdf(pages, imagesForPdf(), { title: yr() + ' giving statements' }), yr() + ' giving statements - all donors' + (C.demo ? ' (preview)' : '') + '.pdf', 'application/pdf');
+    afterDownload('Downloaded ' + S.donors.length + ' statements (' + pages.length + ' pages) in one PDF. Open it and print at Actual size.');
+  });
+  $('dlZip').addEventListener('click', () => {
+    if (!S.donors.length) return msg($('dlMsg'), 'There are no statements to download yet.', true);
+    const ex = extra(); const imgs = imagesForPdf(); const used = new Set(); const names = [];
+    const files = S.donors.map((d) => { const n = G.fileName(d, yr(), used); names.push(n); return { name: n, data: G.makePdf(G.layoutStatement(d, S.cfg, S.book, ex), imgs, { title: d.name + ' ' + yr() + ' giving statement' }) }; });
+    files.push({ name: 'Donor totals ' + yr() + '.csv', data: G.summaryCsv(S.book, S.donors, names) });
+    save(G.makeZip(files), yr() + ' giving statements - one per donor' + (C.demo ? ' (preview)' : '') + '.zip', 'application/zip');
+    afterDownload('Downloaded a ZIP with ' + S.donors.length + ' PDFs, one per donor, plus a CSV listing each donor\'s email address and file name.');
+  });
+  $('dlCsv').addEventListener('click', () => {
+    if (!S.book) return; save(G.summaryCsv(S.book, S.donors), 'Donor totals ' + yr() + '.csv', 'text/csv');
+    msg($('dlMsg'), 'Downloaded donor totals. Its grand total should match your deposit records for ' + yr() + '.');
+  });
+
+  /* ---------- wiring ---------- */
+  $('file').addEventListener('change', (e) => e.target.files[0] && loadFile(e.target.files[0]));
+  const drop = $('drop');
+  ['dragenter', 'dragover'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
+  drop.addEventListener('drop', (e) => e.dataTransfer.files[0] && loadFile(e.dataTransfer.files[0]));
+  $('sheet').addEventListener('change', (e) => useSheet(+e.target.value));
+  $('sample').addEventListener('click', () => { S.xlsx = null; $('sheetPick').classList.add('hidden'); setRows(G.parseDelimited(C.sampleCsv), 'the made-up sample year (all names fictional)'); });
+  $('usePaste').addEventListener('click', () => { S.xlsx = null; setRows(G.parseDelimited($('pasteBox').value), 'your pasted rows'); });
+  $('year').addEventListener('change', (e) => { S.year = +e.target.value; recompute(); });
+  $('who').addEventListener('change', (e) => { S.who = +e.target.value; S.page = 0; preview(); });
+  $('prev').addEventListener('click', () => { if (S.who > 0) { S.who--; S.page = 0; $('who').value = S.who; preview(); } });
+  $('next').addEventListener('click', () => { if (S.who < S.donors.length - 1) { S.who++; S.page = 0; $('who').value = S.who; preview(); } });
+  $('pgPrev').addEventListener('click', () => { S.page = Math.max(0, S.page - 1); preview(); });
+  $('pgNext').addEventListener('click', () => { S.page++; preview(); });
+  $('logo').addEventListener('change', (e) => e.target.files[0] && loadImage(e.target.files[0], 'logo'));
+  $('sig').addEventListener('change', (e) => e.target.files[0] && loadImage(e.target.files[0], 'sig'));
+  $('logoRemove').addEventListener('click', () => { S.logo = null; store.set('logo', null); fillForm(); preview(); });
+  $('sigRemove').addEventListener('click', () => { S.sig = null; store.set('sig', null); fillForm(); preview(); });
+  let addrX = null;
+  async function useAddr(rows, label) {
+    const h = headerIndex(rows); rows = rows.slice(h); const m = G.detectColumns(rows[0]);
+    if (m.addr1 == null) { $('addrMsg').textContent = 'We could not find an Address column in ' + label + '.'; return; }
+    S.addrBook = G.buildAddressBook(rows, m); recompute();
+    $('addrMsg').textContent = 'Using ' + S.addrBook.count + ' addresses from ' + label + '.';
+  }
+  $('addrFile').addEventListener('change', async (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    try {
+      const r = await readAny(f);
+      if (r.xlsx) { addrX = r.xlsx; const sel = $('addrSheet'); sel.innerHTML = r.xlsx.sheets.map((s, i) => `<option value="${i}">${esc(s.name)}</option>`).join(''); $('addrSheetPick').classList.toggle('hidden', r.xlsx.sheets.length < 2); await useAddr(await r.xlsx.rows(r.xlsx.sheets[0]), f.name); }
+      else await useAddr(r.rows, f.name);
+    } catch (err) { $('addrMsg').textContent = err.message; }
+  });
+  $('addrSheet').addEventListener('change', async (e) => useAddr(await addrX.rows(addrX.sheets[+e.target.value]), 'sheet "' + addrX.sheets[+e.target.value].name + '"'));
+  fillForm();
+  // giving-statements/#sample opens the made-up year straight away (used by links and listing screenshots)
+  if (/sample/.test(location.hash)) {
+    S.xlsx = null; setRows(G.parseDelimited(C.sampleCsv), 'the made-up sample year (all names fictional)');
+    const step = /step(\d)/.exec(location.hash);
+    if (step) { const who = /who=(\w+)/.exec(location.hash); if (who) { const i = S.donors.findIndex((d) => d.name.toLowerCase().includes(who[1].toLowerCase())); if (i >= 0) { S.who = i; renderWho(); preview(); } } setTimeout(() => $('step' + step[1]).scrollIntoView({ block: 'start' }), 50); }
+  }
+  window.__gsm = S; // for troubleshooting from the browser console
+})();
+</script>
+</body>
+</html>
