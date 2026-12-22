@@ -476,8 +476,20 @@ canvas{width:100%;max-width:640px;aspect-ratio:612/792;background:#fff;border:1p
       if (map.name == null && map.first == null && map.last == null && map.id == null && nh.length) nh[0] = 'Donor Name';
       nh.push('Date', 'Amount');
       const out = [nh]; let cells = 0;
+      const gridDonorName = (r) => (map.name == null ? '' : clean(r[map.name])) ||
+        [map.first, map.last].filter((i) => i != null).map((i) => clean(r[i])).filter(Boolean).join(' ') ||
+        (!hasDonorHeader ? clean(r[keep[0]]) : '');
       for (const r of rows.slice(1)) {
-        if (keep.some((i) => TOTAL_RE.test(clean(r[i])))) continue;
+        const name = gridDonorName(r);
+        const id = map.id == null ? '' : clean(r[map.id]);
+        // Summary labels are only meaningful in the donor field, never in other donor details.
+        // A donor ID is evidence this is a real row, unless it is itself the summary label in an ID-only grid.
+        if (!name && id && /^(?:(?:grand\s*)?totals?|ytd|year to date|sum|balance)$/i.test(id)) continue;
+        if (!id) {
+          if (/^(?:(?:grand\s*)?totals?|ytd|year to date|sum|balance)$/i.test(name)) continue;
+          const sumOf = /^total for (.+)$/i.exec(name);
+          if (sumOf && rows.slice(1).some((o) => o !== r && gridDonorName(o) && nameKey(gridDonorName(o)) === nameKey(sumOf[1]))) continue;
+        }
         for (const [ci, d] of dcols) {
           const v = clean(r[ci]); if (!v) continue;
           if (parseAmount(v) === 0) continue;
