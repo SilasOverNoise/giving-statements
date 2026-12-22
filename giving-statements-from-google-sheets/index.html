@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Make Donor Giving Statements from Google Sheets</title><meta name="description" content="Turn a Google Sheets gift list into year-end statements: how to set up the columns, check the totals, and make one or all donors&#x27; statements."><link rel="canonical" href="https://silasovernoise.github.io/giving-statements/giving-statements-from-google-sheets/">
+<meta property="og:title" content="How to Make Donor Giving Statements from Google Sheets"><meta property="og:description" content="Turn a Google Sheets gift list into year-end statements: how to set up the columns, check the totals, and make one or all donors&#x27; statements."><meta property="og:image" content="https://silasovernoise.github.io/giving-statements/og.png"><meta property="og:type" content="article">
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.65 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:#1f2a27;background:#f5f3ee}
+a{color:#2f5d50}.wrap{max-width:800px;margin:0 auto;padding:0 20px}header{background:#fff;border-bottom:1px solid #d9e0dc;padding:14px 0}header a{font-weight:700;text-decoration:none}
+h1{font-size:clamp(27px,5vw,36px);line-height:1.18;margin:32px 0 10px}h2{font-size:23px;margin:32px 0 6px}.lead{font-size:19px;color:#4b5a55}
+.box{background:#fff;border:1px solid #d9e0dc;border-left:5px solid #2f5d50;border-radius:8px;padding:12px 18px;margin:16px 0}
+.cta{background:#eaf2ef;border:1px solid #bfd3cb;border-radius:12px;padding:18px 22px;margin:28px 0}
+.btn{display:inline-block;background:#2f5d50;color:#fff;font-weight:600;text-decoration:none;padding:11px 18px;border-radius:9px;margin:10px 10px 0 0}.btn.o{background:#fff;color:#2f5d50;border:1px solid #2f5d50}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;background:#fff;margin:12px 0}td,th{border:1px solid #d9e0dc;padding:9px 11px;text-align:left;vertical-align:top}th{background:#2f5d50;color:#fff}
+code{background:#fff;border:1px solid #d9e0dc;border-radius:5px;padding:2px 6px;overflow-wrap:anywhere}footer{border-top:1px solid #d9e0dc;margin-top:40px;padding:20px 0 40px;font-size:14px;color:#5d6b66}</style></head><body><header><div class="wrap"><a href="../">Giving Statement Maker</a></div></header>
+<main class="wrap"><h1>How to Make Donor Giving Statements from Google Sheets</h1>
+<p class="lead">If you record gifts in Google Sheets, you already have what you need. Set up the columns, check the totals, then choose how to produce the statements.</p>
+<h2>1. Set up one row per gift</h2>
+<div class="scroll"><table><tr><th>Date</th><th>Donor</th><th>Fund</th><th>Amount</th><th>Check no.</th></tr><tr><td>1/4/2026</td><td>Example, Pat</td><td>General</td><td>50.00</td><td>1021</td></tr><tr><td>1/11/2026</td><td>Example, Pat</td><td>Missions</td><td>25.00</td><td></td></tr></table></div>
+<h2>2. Fix names first</h2>
+<p>"Matt Sullivan" and "Matthew Sullivan" will become two donors. List every name once with <code>=SORT(UNIQUE(B2:B))</code> and read down it for near-duplicates.</p>
+<h2>3. Check the total</h2>
+<p>Compare <code>=SUM(D2:D)</code> with the year's giving in your books before you make anything. After you finish, the statements should add up to the same number.</p>
+<h2>4. Make the statements</h2>
+<ul><li><b>One at a time, free:</b> use the FILTER formula in our <a href="../mail-merge-multiple-gifts-per-donor/">mail merge guide</a>.</li>
+<li><b>Inside Google Sheets:</b> the <a href="https://workspace.google.com/marketplace/app/giving_statement_builder/407193239837">Giving Statement Builder</a> add-on has a free daily allowance and asks for access to your spreadsheet. Its listing says it does not supply the wording. We have not tested it.</li>
+<li><b>Outside Google, as finished PDFs:</b> choose File &gt; Download &gt; Microsoft Excel (.xlsx) or copy the rows, then open them in Giving Statement Maker, which we make.</li></ul>
+<div class="cta"><b>Need one for every donor?</b> Open your gift list in Giving Statement Maker and it writes every donor's itemized statement at once: one PDF to print, plus a PDF per donor to email. Your list stays on your computer. Try your own file free; preview downloads carry a mark. The full version is $24 once.<br>
+<a class="btn" href="../">Try it with your file</a><a class="btn o" href="https://treblclear.gumroad.com/l/giving-statements">Buy, $24</a><a class="btn o" href="https://www.etsy.com/listing/4645311107">Buy on Etsy</a></div><h2>Related guides</h2><ul><li><a href="../church-giving-statement-template/">Free Church Giving Statement Template (Word)</a></li><li><a href="../mail-merge-multiple-gifts-per-donor/">Mail Merge Giving Statements When Donors Have Multiple Gifts</a></li><li><a href="../giving-statement-requirements/">What a Year-End Giving Statement Must Include (IRS Rules)</a></li><li><a href="../quickbooks-donor-statements/">Year-End Donor Statements from a QuickBooks Report</a></li></ul></main>
+<footer><div class="wrap">By Treblclear, maker of Giving Statement Maker. Written with AI assistance and checked against <a href="https://www.irs.gov/pub/irs-pdf/p1771.pdf">IRS Publication 1771</a> in December 2026; not reviewed by a tax professional. Not tax advice.</div></footer></body></html>

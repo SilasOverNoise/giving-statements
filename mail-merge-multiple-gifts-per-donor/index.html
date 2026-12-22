@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mail Merge Giving Statements When Donors Have Multiple Gifts</title><meta name="description" content="Word mail merge makes one letter per row, so a weekly giver gets dozens. Five ways to list all of a donor&#x27;s gifts on one statement, free options first."><link rel="canonical" href="https://silasovernoise.github.io/giving-statements/mail-merge-multiple-gifts-per-donor/">
+<meta property="og:title" content="Mail Merge Giving Statements When Donors Have Multiple Gifts"><meta property="og:description" content="Word mail merge makes one letter per row, so a weekly giver gets dozens. Five ways to list all of a donor&#x27;s gifts on one statement, free options first."><meta property="og:image" content="https://silasovernoise.github.io/giving-statements/og.png"><meta property="og:type" content="article">
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.65 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:#1f2a27;background:#f5f3ee}
+a{color:#2f5d50}.wrap{max-width:800px;margin:0 auto;padding:0 20px}header{background:#fff;border-bottom:1px solid #d9e0dc;padding:14px 0}header a{font-weight:700;text-decoration:none}
+h1{font-size:clamp(27px,5vw,36px);line-height:1.18;margin:32px 0 10px}h2{font-size:23px;margin:32px 0 6px}.lead{font-size:19px;color:#4b5a55}
+.box{background:#fff;border:1px solid #d9e0dc;border-left:5px solid #2f5d50;border-radius:8px;padding:12px 18px;margin:16px 0}
+.cta{background:#eaf2ef;border:1px solid #bfd3cb;border-radius:12px;padding:18px 22px;margin:28px 0}
+.btn{display:inline-block;background:#2f5d50;color:#fff;font-weight:600;text-decoration:none;padding:11px 18px;border-radius:9px;margin:10px 10px 0 0}.btn.o{background:#fff;color:#2f5d50;border:1px solid #2f5d50}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;background:#fff;margin:12px 0}td,th{border:1px solid #d9e0dc;padding:9px 11px;text-align:left;vertical-align:top}th{background:#2f5d50;color:#fff}
+code{background:#fff;border:1px solid #d9e0dc;border-radius:5px;padding:2px 6px;overflow-wrap:anywhere}footer{border-top:1px solid #d9e0dc;margin-top:40px;padding:20px 0 40px;font-size:14px;color:#5d6b66}</style></head><body><header><div class="wrap"><a href="../">Giving Statement Maker</a></div></header>
+<main class="wrap"><h1>Mail Merge Giving Statements When Donors Have Multiple Gifts</h1>
+<p class="lead">Word's mail merge makes one letter per spreadsheet row. If each row is a gift, someone who gave 47 times gets 47 letters. Here are five ways around it, free ones first.</p>
+<div class="scroll"><table><tr><th>Method</th><th>Lists every gift?</th><th>Good for</th></tr>
+<tr><td>1. Pivot table, then normal merge</td><td>No, totals only</td><td>A simple letter with one yearly total</td></tr>
+<tr><td>2. FILTER formula</td><td>Yes, one donor at a time</td><td>A handful of donors</td></tr>
+<tr><td>3. Word Directory merge</td><td>Yes</td><td>People comfortable with Word field codes</td></tr>
+<tr><td>4. Add-ins</td><td>Yes</td><td>People allowed to install them</td></tr>
+<tr><td>5. Giving Statement Maker (ours, $24)</td><td>Yes, all donors at once</td><td>A spreadsheet and a deadline</td></tr></table></div>
+<h2>1. Pivot table, then a normal merge (free)</h2>
+<p>In Excel, choose Insert &gt; PivotTable. Put the donor name in Rows and the amount in Values. Copy the result to a new sheet, add addresses, and merge from that sheet. Each donor is now one row, so each gets one letter, but individual gifts are not shown.</p>
+<h2>2. A FILTER formula (free)</h2>
+<p>Suppose a sheet called Gifts has the date in column A, donor in B, fund in C and amount in D. On a new sheet, type a donor's name in B1 and put this in A4:</p>
+<p><code>=FILTER(Gifts!A2:D5000, Gifts!B2:B5000=B1, "No gifts")</code></p>
+<p>In Google Sheets, leave out <code>, "No gifts"</code>. For the total: <code>=SUMIFS(Gifts!D2:D5000, Gifts!B2:B5000, B1)</code>. Print, type the next name, repeat. FILTER needs Excel 2021, Microsoft 365 or Google Sheets.</p>
+<h2>3. Word's Directory merge (free)</h2>
+<p>Word can group rows for the same person using a Directory (or Catalog) merge and hand-written field codes. Volunteers in this <a href="https://learn.microsoft.com/en-us/answers/questions/4864112/creating-mail-merge-letters-with-multiple-rows-for">Microsoft forum thread</a> point to a tutorial. Allow time to test it.</p>
+<h2>4. Add-ins</h2>
+<p>The same thread recommends a "many to one" merge add-in for Word. For Google Sheets, <a href="https://workspace.google.com/marketplace/app/giving_statement_builder/407193239837">Giving Statement Builder</a> makes one statement per donor inside your spreadsheet, with a free daily allowance. Its listing says it does not supply the statement wording. We have not tested either one.</p>
+<h2>5. Skip the merge</h2>
+<p>We make Giving Statement Maker, so weigh this accordingly. It groups gifts by donor, lists each one, adds the closing sentence and places the address for a #10 window envelope. It also shows whether every dollar in your file ended up on a statement.</p>
+<div class="cta"><b>Need one for every donor?</b> Open your gift list in Giving Statement Maker and it writes every donor's itemized statement at once: one PDF to print, plus a PDF per donor to email. Your list stays on your computer. Try your own file free; preview downloads carry a mark. The full version is $24 once.<br>
+<a class="btn" href="../">Try it with your file</a><a class="btn o" href="https://treblclear.gumroad.com/l/giving-statements">Buy, $24</a><a class="btn o" href="https://www.etsy.com/listing/4645311107">Buy on Etsy</a></div><h2>Related guides</h2><ul><li><a href="../church-giving-statement-template/">Free Church Giving Statement Template (Word)</a></li><li><a href="../giving-statement-requirements/">What a Year-End Giving Statement Must Include (IRS Rules)</a></li><li><a href="../giving-statements-from-google-sheets/">How to Make Donor Giving Statements from Google Sheets</a></li><li><a href="../quickbooks-donor-statements/">Year-End Donor Statements from a QuickBooks Report</a></li></ul></main>
+<footer><div class="wrap">By Treblclear, maker of Giving Statement Maker. Written with AI assistance and checked against <a href="https://www.irs.gov/pub/irs-pdf/p1771.pdf">IRS Publication 1771</a> in December 2026; not reviewed by a tax professional. Not tax advice.</div></footer></body></html>
