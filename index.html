@@ -455,7 +455,9 @@ canvas{width:100%;max-width:640px;aspect-ratio:612/792;background:#fff;border:1p
     Y = Y || guessYear();
     for (let i = 0; i < Math.min(rows.length, 15); i++) {
       const m = detectColumns(rows[i]); let score = ['name', 'first', 'last', 'amount', 'date', 'id'].filter((k) => m[k] != null).length;
-      if (rows[i].filter((h) => headerDate(h, Y)).length >= 3) score += 2;
+      const dateHeaders = rows[i].filter((h) => headerDate(h, Y)).length;
+      const donorHeader = ['name', 'first', 'last', 'id'].some((k) => m[k] != null);
+      if (dateHeaders >= 3 || (dateHeaders >= 1 && donorHeader && m.date == null && (m.amount == null || TOTAL_RE.test(clean(rows[i][m.amount]))))) score += 2;
       if (score >= 2) return i;
     }
     return 0;
@@ -466,7 +468,8 @@ canvas{width:100%;max-width:640px;aspect-ratio:612/792;background:#fff;border:1p
     const head = rows[0] || []; const map = detectColumns(head);
     const dcols = head.map((h, i) => [i, headerDate(h, Y)]).filter((x) => x[1] && i_not(map, x[0]));
     function i_not(mp, i) { return !Object.values(mp).includes(i); }
-    if (dcols.length >= 3 && (map.amount == null || TOTAL_RE.test(clean(head[map.amount])))) {
+    const hasDonorHeader = ['name', 'first', 'last', 'id'].some((k) => map[k] != null);
+    if ((dcols.length >= 3 || (dcols.length >= 1 && hasDonorHeader)) && map.date == null && (map.amount == null || TOTAL_RE.test(clean(head[map.amount])))) {
       const dset = new Set(dcols.map((x) => x[0]));
       const keep = head.map((h, i) => i).filter((i) => !dset.has(i) && !TOTAL_RE.test(clean(head[i])));
       const nh = keep.map((i, j) => clean(head[i]) || (j === 0 ? 'Donor Name' : 'Column ' + (i + 1)));
@@ -487,12 +490,17 @@ canvas{width:100%;max-width:640px;aspect-ratio:612/792;background:#fff;border:1p
     }
     if (map.amount != null) {
       const nameCol = map.name != null ? map.name : 0; let groups = 0, withAmt = 0, blankName = 0;
+      let hasExplicitSubtotal = false, hasDatedDetail = false;
       for (const r of rows.slice(1)) {
         const vals = r.map(clean).filter(Boolean); const a = clean(r[map.amount]);
-        if (a && Number.isFinite(parseAmount(a))) { withAmt++; if (!clean(r[nameCol])) blankName++; }
+        if (a && Number.isFinite(parseAmount(a))) {
+          withAmt++;
+          if (!clean(r[nameCol])) { blankName++; if (map.date != null && parseDate(r[map.date])) hasDatedDetail = true; }
+          if (/^total for\b/i.test(clean(r[nameCol]))) hasExplicitSubtotal = true;
+        }
         else if (vals.length === 1 && clean(r[0]) && !TOTAL_RE.test(clean(r[0]))) groups++;
       }
-      if (groups >= 2 && withAmt && blankName >= withAmt * 0.5) {
+      if ((groups >= 2 && withAmt && blankName >= withAmt * 0.5) || (groups === 1 && hasExplicitSubtotal && hasDatedDetail)) {
         const blankFirst = clean(head[0]) === '';
         const nh = ['Donor Name', ...(blankFirst ? head.slice(1) : head)];
         const out = [nh]; let group = '', n = 0;
@@ -549,6 +557,8 @@ canvas{width:100%;max-width:640px;aspect-ratio:612/792;background:#fff;border:1p
       const desc = get(r, 'desc'); const method = get(r, 'method');
       const benefit = parseAmount(get(r, 'benefit'));
       const dateRaw = get(r, 'date'); const date = parseDate(dateRaw);
+      // A conventional undated summary line is not a donor or a separate gift.
+      if (!id && !dateRaw && /^(?:(?:grand\s*)?totals?|total for .+)$/i.test(name)) return;
       if (Number.isFinite(amount)) inputCents += amount;
       if (!name && !id) { if (amtRaw || desc) problems.push({ row: rowNo, why: 'no donor name', amount }); return; }
       if (map.date != null && !date) { problems.push({ row: rowNo, why: dateRaw ? 'date "' + dateRaw + '" not understood' : 'no date', amount: Number.isFinite(amount) ? amount : null, name }); return; }
